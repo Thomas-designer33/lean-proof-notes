@@ -1,0 +1,38 @@
+Lean 4.37.1   |   LastDigit.lean   |   2026-12-31 UTC
+Source SHA-256    327a586c72c59d52dab9fcda73aa217a91c22305babc24f580427b2fbe8e5907
+Export SHA-256    74c7b7394c56747873921287bcd6d8ffaec3a1f4d688bf4172ec1af63ef17864
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +LastDigit:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/LastDigit.olean LastDigit.lean
+lake env leanexport LastDigit -- LastDigit.integral LastDigit.cut LastDigit.truncate LastDigit.odd LastDigit.modFive LastDigit.last LastDigit.preserves LastDigit.periods > LastDigit.export
+leanchecker --from-export LastDigit.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'LastDigit.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastDigit.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastDigit.truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastDigit.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastDigit.modFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastDigit.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastDigit.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastDigit.periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 10960 declarations with no errors
