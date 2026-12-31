@@ -715,3 +715,7 @@ Scalene triangles with an integral distance between centers
 **176 · TwinRadii**  
 两心距离是素数时，为什么它整除两腰？  
 Why does a prime distance between centers divide both equal sides?
+
+**177 · PrimeCenters**  
+素数两心距迫使三角形等腰  
+A prime distance between centers forces equal sides
