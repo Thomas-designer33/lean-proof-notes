@@ -767,3 +767,7 @@ Positive roots still converge after nonreal roots appear
 **189 · CrankEdge**  
 分拆三角形何时稳定？前一行缺了什么？  
 When does the partition triangle stabilize, and what is missing one row earlier?
+
+**190 · HexVisibility**  
+沿六边形螺旋向外走，能看见多少旧点？  
+How many earlier points are visible on a hexagonal spiral?

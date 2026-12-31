@@ -1,0 +1,48 @@
+Lean 4.37.1   |   HexVisibility.lean   |   2026-12-31 UTC
+Source SHA-256    7ac505913da4bff66a795a7f4dc620df7f1dd97141ada51a2906dd2f5ebaf400
+Export SHA-256    77ee31fc37b5980408c2c8bb299c0c48eba5ab084289194b8db87a3c88073eb0
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +HexVisibility:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/HexVisibility.olean HexVisibility.lean
+lake env leanexport HexVisibility -- HexVisibility.spiral_injective HexVisibility.spiral_surjective HexVisibility.hexagon HexVisibility.tile_count HexVisibility.lower HexVisibility.upper HexVisibility.far_grid HexVisibility.discrepancy HexVisibility.grid_bound HexVisibility.sieve HexVisibility.reciprocal HexVisibility.count_sieve HexVisibility.mass_tail HexVisibility.harmonic_bound HexVisibility.visible_error HexVisibility.rate_limit HexVisibility.uniform_limit HexVisibility.A401675 > HexVisibility.export
+leanchecker --from-export HexVisibility.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'HexVisibility.spiral_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexVisibility.spiral_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexVisibility.hexagon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexVisibility.tile_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexVisibility.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexVisibility.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexVisibility.far_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexVisibility.discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexVisibility.grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexVisibility.sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexVisibility.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexVisibility.count_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexVisibility.mass_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexVisibility.harmonic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexVisibility.visible_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexVisibility.rate_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexVisibility.uniform_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexVisibility.A401675' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 46490 declarations with no errors
