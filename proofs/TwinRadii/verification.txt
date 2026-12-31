@@ -1,0 +1,36 @@
+Lean 4.37.1   |   TwinRadii.lean   |   2026-12-31 UTC
+Source SHA-256    8e9f3971824e816bed1b286450cbeeb2ca760e56789daa6f55beb51bde0bf582
+Export SHA-256    82d41d525321c5c8f6345a59251f3e175667564ed329ff69cfda6d447f9ab964
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +TwinRadii:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/TwinRadii.olean TwinRadii.lean
+lake env leanexport TwinRadii -- TwinRadii.Triangle.equation TwinRadii.Triangle.classify TwinRadii.Triangle.denominators TwinRadii.Triangle.primeGap TwinRadii.twelve TwinRadii.Triangle.areaFactor > TwinRadii.export
+leanchecker --from-export TwinRadii.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'TwinRadii.Triangle.equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRadii.Triangle.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRadii.Triangle.denominators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRadii.Triangle.primeGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRadii.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRadii.Triangle.areaFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 8862 declarations with no errors

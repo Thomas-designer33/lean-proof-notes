@@ -711,3 +711,7 @@ The missing orthic area 83160
 **175 · CenterGap**  
 两心相距整数，三边却各不相同  
 Scalene triangles with an integral distance between centers
+
+**176 · TwinRadii**  
+两心距离是素数时，为什么它整除两腰？  
+Why does a prime distance between centers divide both equal sides?
