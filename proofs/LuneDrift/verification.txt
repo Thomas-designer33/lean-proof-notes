@@ -1,0 +1,43 @@
+Lean 4.37.1   |   LuneDrift.lean   |   2026-12-31 UTC
+Source SHA-256    14e88ef8c260761571c365545a7678184a089ff4d0f7f09a0ab8e3fe06590c20
+Export SHA-256    d8b815cf6a1434bfd8c73278573d732fcfc1e82e0c51d8fe3fa17e32ef2d2719
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +LuneDrift:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/LuneDrift.olean LuneDrift.lean
+lake env leanexport LuneDrift -- LuneDrift.angle LuneDrift.squeeze LuneDrift.window LuneDrift.discrepancy LuneDrift.jumps LuneDrift.witness LuneDrift.noLine LuneDrift.noPeriod LuneDrift.count LuneDrift.frequencyBound LuneDrift.density LuneDrift.denominator LuneDrift.barker > LuneDrift.export
+leanchecker --from-export LuneDrift.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'LuneDrift.angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LuneDrift.squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LuneDrift.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LuneDrift.discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LuneDrift.jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LuneDrift.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LuneDrift.noLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LuneDrift.noPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LuneDrift.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LuneDrift.frequencyBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LuneDrift.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LuneDrift.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LuneDrift.barker' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 43831 declarations with no errors

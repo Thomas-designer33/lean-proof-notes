@@ -683,3 +683,7 @@ The extra row in a sum of floored logarithms
 **168 · MarkedRow**  
 两种选取顺序，还原整行杨辉三角  
 Two orders of choice recover a Pascal row
+
+**169 · LuneDrift**  
+月牙面积比取整后，差分为何不成周期  
+Why the rounded area ratio has aperiodic differences
