@@ -1,0 +1,45 @@
+Lean 4.37.1   |   PolynomialBlocks.lean   |   2026-12-31 UTC
+Source SHA-256    136d63ad52a7863eed0a8009abdf71c4ddb76d982f88eb10bd8b9aa0277f8fcb
+Export SHA-256    c14c6b72c605b75303644d3be0775be9644afb432624a5f360db3f0631733f4d
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +PolynomialBlocks:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/PolynomialBlocks.olean PolynomialBlocks.lean
+lake env leanexport PolynomialBlocks -- PolynomialBlocks.residual_identity PolynomialBlocks.residual_bound PolynomialBlocks.pseudo_division PolynomialBlocks.F_shape PolynomialBlocks.G_shape PolynomialBlocks.prime_separation PolynomialBlocks.Blocks.close PolynomialBlocks.Blocks.side PolynomialBlocks.Blocks.floor_form PolynomialBlocks.quotient_recurrent PolynomialBlocks.Blocks.recurrent PolynomialBlocks.clear_endpoints PolynomialBlocks.block_model PolynomialBlocks.polynomial_floor PolynomialBlocks.kimberling > PolynomialBlocks.export
+leanchecker --from-export PolynomialBlocks.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'PolynomialBlocks.residual_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialBlocks.residual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialBlocks.pseudo_division' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialBlocks.F_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialBlocks.G_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialBlocks.prime_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialBlocks.Blocks.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialBlocks.Blocks.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialBlocks.Blocks.floor_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialBlocks.quotient_recurrent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialBlocks.Blocks.recurrent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialBlocks.clear_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialBlocks.block_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialBlocks.polynomial_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialBlocks.kimberling' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 16600 declarations with no errors

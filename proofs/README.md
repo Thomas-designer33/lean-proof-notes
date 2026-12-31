@@ -739,3 +739,7 @@ The missing third in an incentral triangle
 **182 · HarmonicWindow**  
 每个正整数恰好出现一次或两次  
 Each positive integer appears once or twice
+
+**183 · PolynomialBlocks**  
+多项式分段的调和平均数为何满足递推  
+Why floors of harmonic means on polynomial blocks satisfy a recurrence
