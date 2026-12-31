@@ -743,3 +743,7 @@ Each positive integer appears once or twice
 **183 · PolynomialBlocks**  
 多项式分段的调和平均数为何满足递推  
 Why floors of harmonic means on polynomial blocks satisfy a recurrence
+
+**184 · MidpointBlocks**  
+从区间中点读出三条递推  
+Three recurrences from the midpoint of a block

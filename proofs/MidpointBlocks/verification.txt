@@ -1,0 +1,39 @@
+Lean 4.37.1   |   MidpointBlocks.lean   |   2026-12-31 UTC
+Source SHA-256    002dee57afa552d94185ef2c047b7f4e747901a0ed00142c755d698102610cd3
+Export SHA-256    84611262140e36e682224c778bf364b7f23513c04265e6ed849f6f0c85b6d4eb
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +MidpointBlocks:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/MidpointBlocks.olean MidpointBlocks.lean
+lake env leanexport MidpointBlocks -- MidpointBlocks.quadratic_form MidpointBlocks.cubic_form MidpointBlocks.integer_shift MidpointBlocks.half_shift MidpointBlocks.cubic_shift MidpointBlocks.integer_recurrence MidpointBlocks.half_recurrence MidpointBlocks.cubic_recurrence MidpointBlocks.literal_fails > MidpointBlocks.export
+leanchecker --from-export MidpointBlocks.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'MidpointBlocks.quadratic_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointBlocks.cubic_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointBlocks.integer_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointBlocks.half_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointBlocks.cubic_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointBlocks.integer_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointBlocks.half_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointBlocks.cubic_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointBlocks.literal_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 15455 declarations with no errors
