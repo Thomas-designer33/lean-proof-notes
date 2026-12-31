@@ -727,3 +727,7 @@ Why is the area always a multiple of 48?
 **179 · FactorialGap**  
 一个阶乘素数给出无穷多个反例  
 One factorial prime gives infinitely many counterexamples
+
+**180 · SparseTotient**  
+有无穷多项，占比却趋于零  
+Infinitely many terms of density zero

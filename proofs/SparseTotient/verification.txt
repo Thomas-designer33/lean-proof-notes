@@ -1,0 +1,40 @@
+Lean 4.37.1   |   SparseTotient.lean   |   2026-12-31 UTC
+Source SHA-256    5d99b35535a16b6baf1dc2cce006d97b9387d3fc2db46cbfea5297d9da038bac
+Export SHA-256    703df5b3859f9f79157da46ad8954dd2a3abaef8e943c2fee581f5e3409b9af5
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +SparseTotient:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/SparseTotient.olean SparseTotient.lean
+lake env leanexport SparseTotient -- SparseTotient.diverges SparseTotient.sieve_modulus SparseTotient.divisor_modulus SparseTotient.bridge SparseTotient.sigma_total SparseTotient.finite_bound SparseTotient.counting_bound SparseTotient.threshold_zero SparseTotient.density_zero SparseTotient.refutation > SparseTotient.export
+leanchecker --from-export SparseTotient.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'SparseTotient.diverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseTotient.sieve_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseTotient.divisor_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseTotient.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseTotient.sigma_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseTotient.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseTotient.counting_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseTotient.threshold_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseTotient.density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseTotient.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 69536 declarations with no errors
