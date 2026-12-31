@@ -779,3 +779,7 @@ One twist edge or two? The change occurs at 16 columns
 **192 · TriangleWindow**  
 指定三角形个数，最多再添一个顶点  
 One extra vertex suffices for any triangle count
+
+**193 · TriangleSpectrum**  
+哪些三角形个数能在给定顶点数上实现？  
+Which triangle counts are possible on n vertices?
