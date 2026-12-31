@@ -771,3 +771,7 @@ When does the partition triangle stabilize, and what is missing one row earlier?
 **190 · HexVisibility**  
 沿六边形螺旋向外走，能看见多少旧点？  
 How many earlier points are visible on a hexagonal spiral?
+
+**191 · KleinCrossing**  
+一条还是两条扭转边？分界恰在第 16 列  
+One twist edge or two? The change occurs at 16 columns

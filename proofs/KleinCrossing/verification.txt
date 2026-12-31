@@ -1,0 +1,52 @@
+Lean 4.37.1   |   KleinCrossing.lean   |   2026-12-31 UTC
+Source SHA-256    82f53fbd41d9d170fe86345ab44298a5194633d756346556ab34edf214b525cb
+Export SHA-256    1fffb773eac9724f552f36b7f488684d9d9281c9a149f81f045817badb816676
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +KleinCrossing:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/KleinCrossing.olean KleinCrossing.lean
+lake env leanexport KleinCrossing -- KleinCrossing.mean_root KleinCrossing.shift_pos KleinCrossing.ground_pos KleinCrossing.flux KleinCrossing.constant_mode KleinCrossing.split_mode KleinCrossing.cassini KleinCrossing.lap_null KleinCrossing.lap_symm KleinCrossing.product_form KleinCrossing.factor KleinCrossing.expand KleinCrossing.unique_tree KleinCrossing.gap KleinCrossing.crossing KleinCrossing.offset_limit KleinCrossing.positive_offset KleinCrossing.relative_limit KleinCrossing.from_cofactor KleinCrossing.A401537_crossing KleinCrossing.A401537_difference KleinCrossing.A401537_relative > KleinCrossing.export
+leanchecker --from-export KleinCrossing.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'KleinCrossing.mean_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KleinCrossing.shift_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KleinCrossing.ground_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KleinCrossing.flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KleinCrossing.constant_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KleinCrossing.split_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KleinCrossing.cassini' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KleinCrossing.lap_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KleinCrossing.lap_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KleinCrossing.product_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KleinCrossing.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KleinCrossing.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KleinCrossing.unique_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KleinCrossing.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KleinCrossing.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KleinCrossing.offset_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KleinCrossing.positive_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KleinCrossing.relative_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KleinCrossing.from_cofactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KleinCrossing.A401537_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KleinCrossing.A401537_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KleinCrossing.A401537_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 20590 declarations with no errors
