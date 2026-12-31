@@ -699,3 +699,7 @@ How long until the two bins balance?
 **172 · SquareWeight**  
 一个数和它的平方，二进制里共有多少个 1  
 Counting the ones in a number and its square
+
+**173 · DenseSquares**  
+平方数里有很多个 1，需要多少个 0  
+How many zeros suffice for a square with many ones?
