@@ -1,0 +1,41 @@
+Lean 4.37.1   |   AreaFortyEight.lean   |   2026-12-31 UTC
+Source SHA-256    5f0ccccd12ce981d4fa7be315a61dee9a00945a5618286f8935b0cda0b1a803a
+Export SHA-256    98de5c5e61aba9352257089f844f892dec8342f9f6f3955d66b47ca27c4cde24
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +AreaFortyEight:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/AreaFortyEight.olean AreaFortyEight.lean
+lake env leanexport AreaFortyEight -- AreaFortyEight.obstruction AreaFortyEight.reciprocity AreaFortyEight.evenNumerator AreaFortyEight.evenDenominator AreaFortyEight.pair AreaFortyEight.Frame.angle AreaFortyEight.Frame.pair AreaFortyEight.Angle.sideEven AreaFortyEight.Frame.sixteen AreaFortyEight.three AreaFortyEight.area > AreaFortyEight.export
+leanchecker --from-export AreaFortyEight.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'AreaFortyEight.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AreaFortyEight.reciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AreaFortyEight.evenNumerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AreaFortyEight.evenDenominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AreaFortyEight.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AreaFortyEight.Frame.angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AreaFortyEight.Frame.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AreaFortyEight.Angle.sideEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AreaFortyEight.Frame.sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AreaFortyEight.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AreaFortyEight.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 38237 declarations with no errors

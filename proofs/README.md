@@ -719,3 +719,7 @@ Why does a prime distance between centers divide both equal sides?
 **177 · PrimeCenters**  
 素数两心距迫使三角形等腰  
 A prime distance between centers forces equal sides
+
+**178 · AreaFortyEight**  
+为什么面积总是 48 的倍数？  
+Why is the area always a multiple of 48?
