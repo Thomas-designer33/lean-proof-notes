@@ -703,3 +703,7 @@ Counting the ones in a number and its square
 **173 · DenseSquares**  
 平方数里有很多个 1，需要多少个 0  
 How many zeros suffice for a square with many ones?
+
+**174 · Orthic**  
+垂足三角形漏掉的面积 83160  
+The missing orthic area 83160

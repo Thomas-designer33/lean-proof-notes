@@ -1,0 +1,38 @@
+Lean 4.37.1   |   Orthic.lean   |   2026-12-31 UTC
+Source SHA-256    dd327114f84246f1742879f0e98604685f856dc3b3b0227940865c81708b5d17
+Export SHA-256    be5d5b67437465f1b1c661d435e4f530ba7c668c4107b59039b5b4868e89b190
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +Orthic:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/Orthic.olean Orthic.lean
+lake env leanexport Orthic -- Orthic.construct Orthic.missingFamily Orthic.missing Orthic.unbounded Orthic.incomplete Orthic.forcedSquare Orthic.excluded Orthic.barker > Orthic.export
+leanchecker --from-export Orthic.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'Orthic.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orthic.missingFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orthic.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orthic.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orthic.incomplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orthic.forcedSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orthic.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orthic.barker' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 10183 declarations with no errors
