@@ -747,3 +747,7 @@ Why floors of harmonic means on polynomial blocks satisfy a recurrence
 **184 · MidpointBlocks**  
 从区间中点读出三条递推  
 Three recurrences from the midpoint of a block
+
+**185 · LandauSteps**  
+每个大素数都要单独走一步  
+Each large prime needs a step of its own
