@@ -751,3 +751,7 @@ Three recurrences from the midpoint of a block
 **185 · LandauSteps**  
 每个大素数都要单独走一步  
 Each large prime needs a step of its own
+
+**186 · HannaParity**  
+分母走完两步，奇偶性就定了  
+Two steps determine the parity

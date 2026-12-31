@@ -1,0 +1,41 @@
+Lean 4.37.1   |   HannaParity.lean   |   2026-12-31 UTC
+Source SHA-256    f205d329e0bbf528c4aaaf416005fbe57349e34f9b9b3f117a087e1989463b5f
+Export SHA-256    c95cc47aee1ffe0fedb2bd6c42ae924d9192646a48f47d244109f420565016af
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +HannaParity:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/HannaParity.olean HannaParity.lean
+lake env leanexport HannaParity -- HannaParity.criterion HannaParity.Equation.map HannaParity.unique_close HannaParity.closes HannaParity.exists_unique HannaParity.closed_iff HannaParity.modulo_two HannaParity.hanna HannaParity.modulo_four HannaParity.residues HannaParity.tail > HannaParity.export
+leanchecker --from-export HannaParity.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'HannaParity.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HannaParity.Equation.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HannaParity.unique_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HannaParity.closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HannaParity.exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HannaParity.closed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HannaParity.modulo_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HannaParity.hanna' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HannaParity.modulo_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HannaParity.residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HannaParity.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 10271 declarations with no errors
