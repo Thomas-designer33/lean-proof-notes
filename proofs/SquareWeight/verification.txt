@@ -1,0 +1,40 @@
+Lean 4.37.1   |   SquareWeight.lean   |   2026-12-31 UTC
+Source SHA-256    fd8f29a371a7c871878ef22672b37cb165fabd58f9288e227e8b0fb7112c632a
+Export SHA-256    78274bc00470238df950bb50bfd9b6694c12c8498925b196c7ab54dfb1e40ecf
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +SquareWeight:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/SquareWeight.olean SquareWeight.lean
+lake env leanexport SquareWeight -- SquareWeight.shift SquareWeight.obstruction SquareWeight.evenFamily SquareWeight.oddFamily SquareWeight.image SquareWeight.separated SquareWeight.spread SquareWeight.twoRuns SquareWeight.missingBit SquareWeight.oddWitnesses > SquareWeight.export
+leanchecker --from-export SquareWeight.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'SquareWeight.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareWeight.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareWeight.evenFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareWeight.oddFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareWeight.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareWeight.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareWeight.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareWeight.twoRuns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareWeight.missingBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareWeight.oddWitnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 3711 declarations with no errors

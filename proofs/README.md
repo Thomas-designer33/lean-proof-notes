@@ -695,3 +695,7 @@ When does a hypergeometric sum end in nine?
 **171 · UrnBalance**  
 随机移球，平均多久两箱平衡  
 How long until the two bins balance?
+
+**172 · SquareWeight**  
+一个数和它的平方，二进制里共有多少个 1  
+Counting the ones in a number and its square
