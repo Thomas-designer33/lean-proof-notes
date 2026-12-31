@@ -759,3 +759,7 @@ Two steps determine the parity
 **187 · BalaRoots**  
 四个系数排除全实根  
 Four coefficients rule out all-real roots
+
+**188 · BalaLimits**  
+非实根出现以后，正实根仍逐个收敛  
+Positive roots still converge after nonreal roots appear

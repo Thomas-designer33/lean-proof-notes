@@ -1,0 +1,47 @@
+Lean 4.37.1   |   BalaLimits.lean   |   2026-12-31 UTC
+Source SHA-256    5263f7c9f2a50a313decf1f7fd95f5e170ff712e513fe9524bc0c0ac34585ee8
+Export SHA-256    2a3a88d09ff6c3b6c7ff7f16b3a47de17045714615b880286f92704037cb7b7f
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +BalaLimits:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/BalaLimits.olean BalaLimits.lean
+lake env leanexport BalaLimits -- BalaLimits.deriv_f BalaLimits.fpos BalaLimits.antitone_ratio BalaLimits.rate_bounds BalaLimits.rate_converges BalaLimits.coeff_bound BalaLimits.joint BalaLimits.deriv_limit BalaLimits.separated BalaLimits.simple BalaLimits.unbounded BalaLimits.successor BalaLimits.Ordered.unique BalaLimits.limit_phi BalaLimits.first_phi BalaLimits.fixed_index BalaLimits.successive_limits > BalaLimits.export
+leanchecker --from-export BalaLimits.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'BalaLimits.deriv_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaLimits.fpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaLimits.antitone_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaLimits.rate_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaLimits.rate_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaLimits.coeff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaLimits.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaLimits.deriv_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaLimits.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaLimits.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaLimits.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaLimits.successor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaLimits.Ordered.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaLimits.limit_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaLimits.first_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaLimits.fixed_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaLimits.successive_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 22442 declarations with no errors
