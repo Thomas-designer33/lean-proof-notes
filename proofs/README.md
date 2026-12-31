@@ -691,3 +691,7 @@ Why the rounded area ratio has aperiodic differences
 **170 · LastDigit**  
 一个超几何和的末位何时为 9  
 When does a hypergeometric sum end in nine?
+
+**171 · UrnBalance**  
+随机移球，平均多久两箱平衡  
+How long until the two bins balance?

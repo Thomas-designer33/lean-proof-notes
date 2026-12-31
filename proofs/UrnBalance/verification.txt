@@ -1,0 +1,43 @@
+Lean 4.37.1   |   UrnBalance.lean   |   2026-12-31 UTC
+Source SHA-256    284f50dcd9c170a5d55863f3ae29dc633b272dca25cd5061a08f6681bf10ef09
+Export SHA-256    70f75eece5efc38026ea5447ce4ffe4e78e2a930e906f54ae2b206670e29d895
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +UrnBalance:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/UrnBalance.olean UrnBalance.lean
+lake env leanexport UrnBalance -- UrnBalance.average UrnBalance.grow UrnBalance.harmonicPath UrnBalance.capped_limit UrnBalance.mean_fixed UrnBalance.exactMean UrnBalance.derivative UrnBalance.corrected_limit UrnBalance.localError UrnBalance.harmonicError UrnBalance.remainder UrnBalance.allOrders UrnBalance.coefficientLimit > UrnBalance.export
+leanchecker --from-export UrnBalance.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'UrnBalance.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrnBalance.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrnBalance.harmonicPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrnBalance.capped_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrnBalance.mean_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrnBalance.exactMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrnBalance.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrnBalance.corrected_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrnBalance.localError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrnBalance.harmonicError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrnBalance.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrnBalance.allOrders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrnBalance.coefficientLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 30113 declarations with no errors
