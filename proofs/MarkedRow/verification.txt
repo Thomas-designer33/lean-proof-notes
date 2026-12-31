@@ -1,0 +1,36 @@
+Lean 4.37.1   |   MarkedRow.lean   |   2026-12-27 UTC
+Source SHA-256    0ea82fb04db918f4604889269177f300056b4571dd45303fb28617fb29383e28
+Export SHA-256    0f7549e2d6f4e06ccd5f0a478a1c8dbd3c938c15a1a81c1c6791a2a7158cc178
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +MarkedRow:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/MarkedRow.olean MarkedRow.lean
+lake env leanexport MarkedRow -- MarkedRow.nested MarkedRow.marcus MarkedRow.redBlue MarkedRow.marked MarkedRow.polynomial MarkedRow.moment > MarkedRow.export
+leanchecker --from-export MarkedRow.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'MarkedRow.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedRow.marcus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedRow.redBlue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedRow.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedRow.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedRow.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 4807 declarations with no errors

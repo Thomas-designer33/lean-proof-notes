@@ -1,0 +1,40 @@
+Lean 4.37.1   |   ProgressionSums.lean   |   2026-12-26 UTC
+Source SHA-256    aaf022ba51a46dd9103d78c451cad9e7cc17c770e64a1770d5c027b84c1f63fd
+Export SHA-256    b1144163cc85aa0944e94ea0ed13a2e2b3cea20c78e27634fa3ec208e0c45ca6
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +ProgressionSums:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/ProgressionSums.olean ProgressionSums.lean
+lake env leanexport ProgressionSums -- Gaps.AP.infinite Gaps.AP.old_eq Gaps.AP.Run.inverse Gaps.AP.Run.reflection Gaps.AP.Run.maximum Gaps.AP.Run.dev_bounds Gaps.AP.Run.sharp_upper Gaps.AP.all_progressions Gaps.AP.incomplete Gaps.AP.counterexample > ProgressionSums.export
+leanchecker --from-export ProgressionSums.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'Gaps.AP.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.AP.old_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.AP.Run.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.AP.Run.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.AP.Run.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.AP.Run.dev_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.AP.Run.sharp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.AP.all_progressions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.AP.incomplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.AP.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 6739 declarations with no errors

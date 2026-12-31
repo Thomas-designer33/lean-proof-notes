@@ -1,0 +1,38 @@
+Lean 4.37.1   |   A403651.lean   |   2026-12-26 UTC
+Source SHA-256    1976cfd3a4322fc1e459c388da18eb698b0f4898f87145fcd8254a891b9ef503
+Export SHA-256    f8b918d017b33ae907e98e646afc3b68e5f37824e600df2eaf9392f8464c3f18
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+On a POSIX shell put the pinned Lean distribution on PATH. In PowerShell
+7.4 or later, replace the export of LEAN_PATH with
+$env:LEAN_PATH = (Get-Location).Path.
+
+lean -j14 -DwarningAsError=true -o A403651.olean A403651.lean
+export LEAN_PATH="$PWD"
+leanexport A403651 -- Greedy.selected_rule Greedy.legal Greedy.lexicographic_minimum Greedy.index_iff Greedy.fibonacci_endpoint Greedy.fibonacci_band Greedy.Rule.plateau Greedy.book_endpoint > A403651.export
+leanchecker --from-export A403651.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'Greedy.selected_rule' depends on axioms: [propext, choice, Quot.sound]
+'Greedy.legal' depends on axioms: [propext, choice, Quot.sound]
+'Greedy.lexicographic_minimum' depends on axioms: [propext, choice, Quot.sound]
+'Greedy.index_iff' depends on axioms: [propext, choice, Quot.sound]
+'Greedy.fibonacci_endpoint' depends on axioms: [propext, choice, Quot.sound]
+'Greedy.fibonacci_band' depends on axioms: [propext, choice, Quot.sound]
+'Greedy.Rule.plateau' depends on axioms: [propext, choice, Quot.sound]
+'Greedy.book_endpoint' depends on axioms: [propext, choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 2565 declarations with no errors

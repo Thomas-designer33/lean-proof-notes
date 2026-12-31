@@ -1,0 +1,35 @@
+Lean 4.37.1   |   GapAutomatic.lean   |   2026-12-26 UTC
+Source SHA-256    53c51fe258ef9823040025d38dbd05ea682bbdae70c0882fb0a23a4b8b32b485
+Export SHA-256    55b6ecced807d66953b8d4591793462b59fbc7515e0e2475e1c1f1c186e27654
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +GapAutomatic:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/GapAutomatic.olean GapAutomatic.lean
+lake env leanexport GapAutomatic -- Gaps.Form.Greedy.hole Gaps.Form.Greedy.next_near Gaps.Form.Greedy.compatible Gaps.Form.Greedy.word Gaps.Form.Greedy.automatic > GapAutomatic.export
+leanchecker --from-export GapAutomatic.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'Gaps.Form.Greedy.hole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Form.Greedy.next_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Form.Greedy.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Form.Greedy.word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Form.Greedy.automatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 7299 declarations with no errors

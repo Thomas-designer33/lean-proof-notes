@@ -1,0 +1,36 @@
+Lean 4.37.1   |   SquareFactorials.lean   |   2026-12-27 UTC
+Source SHA-256    aa71050854e11021f83cc88dda6bfbcae8bda3eafa08623bae4f2c39335b32c4
+Export SHA-256    36135e700bbf8c58538611f86c5d27410d3f3f465acb15c4e0a41cfe73c90a56
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +SquareFactorials:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/SquareFactorials.olean SquareFactorials.lean
+lake env leanexport SquareFactorials -- SquareFactorials.multiply SquareFactorials.both SquareFactorials.rows SquareFactorials.square_product SquareFactorials.inverse SquareFactorials.A186433 > SquareFactorials.export
+leanchecker --from-export SquareFactorials.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'SquareFactorials.multiply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareFactorials.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareFactorials.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareFactorials.square_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareFactorials.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareFactorials.A186433' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 8893 declarations with no errors

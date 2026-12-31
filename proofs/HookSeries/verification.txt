@@ -1,0 +1,44 @@
+Lean 4.37.1   |   HookSeries.lean   |   2026-12-27 UTC
+Source SHA-256    7bdd83a24f05da4d3dc8c09bc9dc40fd0458ce22a6b132325989f2680b64dcdb
+Export SHA-256    8c0ca970d358f31ecd56d91eda77fade731d844b1b24a7e925003d6954bfaacc
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +HookSeries:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/HookSeries.olean HookSeries.lean
+lake env leanexport HookSeries -- HookSeries.twice HookSeries.triangular HookSeries.treeInitial HookSeries.treeBoundary HookSeries.treeRecurrence HookSeries.listEquation HookSeries.recover HookSeries.recovery HookSeries.generatingFunction HookSeries.columnFormula HookSeries.firstColumn HookSeries.recurrence HookSeries.treeLink HookSeries.explicitT > HookSeries.export
+leanchecker --from-export HookSeries.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'HookSeries.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookSeries.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookSeries.treeInitial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookSeries.treeBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookSeries.treeRecurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookSeries.listEquation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookSeries.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookSeries.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookSeries.generatingFunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookSeries.columnFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookSeries.firstColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookSeries.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookSeries.treeLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookSeries.explicitT' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 10503 declarations with no errors

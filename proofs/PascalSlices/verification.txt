@@ -1,0 +1,36 @@
+Lean 4.37.1   |   PascalSlices.lean   |   2026-12-27 UTC
+Source SHA-256    2ccf3a0a5396eb6306768f188a98054526f8bd48bb031babbb445a2f00eb4786
+Export SHA-256    07a61169162997ae04d9595156ade86e67a08fb7d4b4dbc4776aa06f5b83225f
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +PascalSlices:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/PascalSlices.olean PascalSlices.lean
+lake env leanexport PascalSlices -- PascalSlices.derivativeAtZero PascalSlices.step PascalSlices.jump PascalSlices.formula PascalSlices.mirror PascalSlices.center > PascalSlices.export
+leanchecker --from-export PascalSlices.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'PascalSlices.derivativeAtZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalSlices.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalSlices.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalSlices.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalSlices.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalSlices.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 7873 declarations with no errors

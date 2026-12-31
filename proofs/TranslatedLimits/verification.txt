@@ -1,0 +1,36 @@
+Lean 4.37.1   |   TranslatedLimits.lean   |   2026-12-27 UTC
+Source SHA-256    170042fb4e8d576e0be3c7a312b86268c1455ed654712d7c03264141b9a7a656
+Export SHA-256    f22b46b7dc9fe6674d9087ec6bbb607004a787f2f729fd2b92f8245e1d95bd6c
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +TranslatedLimits:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/TranslatedLimits.olean TranslatedLimits.lean
+lake env leanexport TranslatedLimits -- TranslatedLimits.translate TranslatedLimits.shift TranslatedLimits.phase TranslatedLimits.A295068 TranslatedLimits.A295069 TranslatedLimits.sameLimits > TranslatedLimits.export
+leanchecker --from-export TranslatedLimits.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'TranslatedLimits.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedLimits.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedLimits.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedLimits.A295068' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedLimits.A295069' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedLimits.sameLimits' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 17903 declarations with no errors

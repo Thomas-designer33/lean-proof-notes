@@ -1,0 +1,38 @@
+Lean 4.37.1   |   StirlingTail.lean   |   2026-12-27 UTC
+Source SHA-256    38b18fc36a017b52d208804f47b3cf7859d712228e41be7d04a4c764c0951f1f
+Export SHA-256    3850c34a18c60055c5e4e2e45a7bc01eb439b9d63aa4f7ce0d18ca7c3c44240c
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +StirlingTail:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/StirlingTail.olean StirlingTail.lean
+lake env leanexport StirlingTail -- StirlingTail.weightedRow StirlingTail.yanev StirlingTail.rightColumn StirlingTail.telescope StirlingTail.bala StirlingTail.U_S StirlingTail.transform StirlingTail.balaRow > StirlingTail.export
+leanchecker --from-export StirlingTail.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'StirlingTail.weightedRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StirlingTail.yanev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StirlingTail.rightColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StirlingTail.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StirlingTail.bala' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StirlingTail.U_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StirlingTail.transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StirlingTail.balaRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 7949 declarations with no errors

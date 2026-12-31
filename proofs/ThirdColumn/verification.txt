@@ -1,0 +1,35 @@
+Lean 4.37.1   |   ThirdColumn.lean   |   2026-12-27 UTC
+Source SHA-256    ee30d6074b55ac0abd511fa4741e1e753ed3ea9a4448b2708c8ae74c6e3ca533
+Export SHA-256    e0676960275208c260842d28e547fa924a75260b7e2415317c22edeada278e25
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +ThirdColumn:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/ThirdColumn.olean ThirdColumn.lean
+lake env leanexport ThirdColumn -- ThirdColumn.main_step ThirdColumn.shorter ThirdColumn.bala ThirdColumn.generating ThirdColumn.exponential > ThirdColumn.export
+leanchecker --from-export ThirdColumn.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'ThirdColumn.main_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdColumn.shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdColumn.bala' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdColumn.generating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdColumn.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 16722 declarations with no errors

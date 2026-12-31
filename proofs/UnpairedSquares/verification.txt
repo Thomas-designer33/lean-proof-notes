@@ -1,0 +1,34 @@
+Lean 4.37.1   |   UnpairedSquares.lean   |   2026-12-27 UTC
+Source SHA-256    9c98afb9a72e14ac4be6140dc032a505a562354e666add7919c471bc6d2c4ccb
+Export SHA-256    2c094d8ee177dbb56729783b6aa4c16cd4e22f355a9eedfad31e871f2d185c2a
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +UnpairedSquares:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/UnpairedSquares.olean UnpairedSquares.lean
+lake env leanexport UnpairedSquares -- UnpairedSquares.formula UnpairedSquares.twoFactors UnpairedSquares.many UnpairedSquares.classification > UnpairedSquares.export
+leanchecker --from-export UnpairedSquares.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'UnpairedSquares.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnpairedSquares.twoFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnpairedSquares.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnpairedSquares.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 9214 declarations with no errors

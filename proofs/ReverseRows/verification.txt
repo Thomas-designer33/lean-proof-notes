@@ -1,0 +1,34 @@
+Lean 4.37.1   |   ReverseRows.lean   |   2026-12-27 UTC
+Source SHA-256    b2206501b12c56d89eda019bf1af1d835ac55e23bdce142152662eca1d524f9f
+Export SHA-256    ea9325fadbc55a3d771c0c8726be9f1bd4f9f8c4f669712bdec7a73371e4407c
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +ReverseRows:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/ReverseRows.olean ReverseRows.lean
+lake env leanexport ReverseRows -- ReverseRows.row ReverseRows.translate ReverseRows.sumQuadratic ReverseRows.israel > ReverseRows.export
+leanchecker --from-export ReverseRows.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'ReverseRows.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReverseRows.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReverseRows.sumQuadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReverseRows.israel' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 7684 declarations with no errors

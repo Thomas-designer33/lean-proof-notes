@@ -1,0 +1,33 @@
+Lean 4.37.1   |   ConjugateSums.lean   |   2026-12-27 UTC
+Source SHA-256    117eed7b4f19c650299ccc00db302a1a4ff70fb6f7bd0f3328bcebf6a1008c7d
+Export SHA-256    c9f605af826b91783441f2bc8b051a18baee685016e5bb9b98a848ae581f5e96
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +ConjugateSums:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/ConjugateSums.olean ConjugateSums.lean
+lake env leanexport ConjugateSums -- Conjugate.oddPart Conjugate.evenPart Conjugate.A152422 > ConjugateSums.export
+leanchecker --from-export ConjugateSums.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'Conjugate.oddPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjugate.evenPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjugate.A152422' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 15150 declarations with no errors

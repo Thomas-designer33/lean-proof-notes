@@ -1,0 +1,37 @@
+Lean 4.37.1   |   LagAutomatic.lean   |   2026-12-26 UTC
+Source SHA-256    087eb084a4bda2a0e3e49cae010498b9295d72a7096ea42158f4af012aa8b3f0
+Export SHA-256    a85e552d815bead1b949a4bdf1a8c24e8a1265a63d8b5ab06c368e3c4b2c2a18
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +LagAutomatic:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/LagAutomatic.olean LagAutomatic.lean
+lake env leanexport LagAutomatic -- Gaps.Lag.Run.rank Gaps.Lag.Run.lift_next Gaps.Lag.Run.code_next Gaps.Lag.Run.code_output Gaps.Lag.Run.read_all Gaps.Lag.Run.automatic Gaps.Lag.family > LagAutomatic.export
+leanchecker --from-export LagAutomatic.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'Gaps.Lag.Run.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Lag.Run.lift_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Lag.Run.code_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Lag.Run.code_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Lag.Run.read_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Lag.Run.automatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Lag.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 8298 declarations with no errors

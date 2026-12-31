@@ -1,0 +1,32 @@
+Lean 4.37.1   |   GridCircles.lean   |   2026-12-27 UTC
+Source SHA-256    34ba5a6358dee5f502cc046031c75256b5e46e0b1637886c9f6a930544d51cac
+Export SHA-256    a7913b1c595f7aa3fa5ff040c93c2b834ab85d424f69bc648a51cd6ed062da2d
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +GridCircles:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/GridCircles.olean GridCircles.lean
+lake env leanexport GridCircles -- GridCircles.circle_iff GridCircles.shannon_sloane > GridCircles.export
+leanchecker --from-export GridCircles.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'GridCircles.circle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridCircles.shannon_sloane' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 6235 declarations with no errors

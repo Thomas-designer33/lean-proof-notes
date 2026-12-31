@@ -1,0 +1,35 @@
+Lean 4.37.1   |   PositiveStairs.lean   |   2026-12-27 UTC
+Source SHA-256    aaa4b92d9f7d681b1bceebd21e81977cddccee32188c5523a9fef499ef037ae2
+Export SHA-256    a426519203b1fe8a051a4524c2171e79cfe05318fef488da8cc64995cbd4c2e9
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +PositiveStairs:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/PositiveStairs.olean PositiveStairs.lean
+lake env leanexport PositiveStairs -- Staircase.row_spec Staircase.unique Staircase.unsigned Staircase.start Staircase.bala > PositiveStairs.export
+leanchecker --from-export PositiveStairs.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'Staircase.row_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Staircase.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Staircase.unsigned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Staircase.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Staircase.bala' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 9836 declarations with no errors

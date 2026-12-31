@@ -1,0 +1,33 @@
+Lean 4.37.1   |   PascalDepth.lean   |   2026-12-27 UTC
+Source SHA-256    22c648745feeca36ece6e541b359eb6bf7a5ee7676ab9a61472634bff208297e
+Export SHA-256    6cf55bcff1737c6c36a98da4203896d450f4ef2b0444cc5143d5072d453104a1
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +PascalDepth:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/PascalDepth.olean PascalDepth.lean
+lake env leanexport PascalDepth -- PascalDepth.descent PascalDepth.original PascalDepth.stronger > PascalDepth.export
+leanchecker --from-export PascalDepth.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'PascalDepth.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalDepth.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalDepth.stronger' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 10391 declarations with no errors

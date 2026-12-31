@@ -1,0 +1,39 @@
+Lean 4.37.1   |   ForkTotals.lean   |   2026-12-27 UTC
+Source SHA-256    816922e47d7d1d11dd7c96396e7d95e786c1f8810bac5711df9741a08e692f07
+Export SHA-256    dd6bd5aa54acf28b307d1e28383d123aa19d681ad74f1b583683b0b053aee05e
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +ForkTotals:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/ForkTotals.olean ForkTotals.lean
+lake env leanexport ForkTotals -- ForkTotals.recurrence ForkTotals.ratio ForkTotals.weights ForkTotals.fraction ForkTotals.square ForkTotals.evenCoefficients ForkTotals.integrality ForkTotals.wellDefined ForkTotals.exponential > ForkTotals.export
+leanchecker --from-export ForkTotals.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'ForkTotals.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForkTotals.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForkTotals.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForkTotals.fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForkTotals.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForkTotals.evenCoefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForkTotals.integrality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForkTotals.wellDefined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForkTotals.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 17408 declarations with no errors

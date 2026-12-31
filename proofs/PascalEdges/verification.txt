@@ -1,0 +1,38 @@
+Lean 4.37.1   |   PascalEdges.lean   |   2026-12-27 UTC
+Source SHA-256    6975df61e5575124e98ccdd8e0c447c3a675485f990a383f76bb0aa35b9ac20d
+Export SHA-256    5ef49dace3505aa3af2bf06da2af0a4b003cd4fd44571ba6edd3f21659bf0b34
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +PascalEdges:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/PascalEdges.olean PascalEdges.lean
+lake env leanexport PascalEdges -- PascalEdges.edges PascalEdges.sides PascalEdges.twoBack PascalEdges.depthThree PascalEdges.totals PascalEdges.inside PascalEdges.reflection PascalEdges.center > PascalEdges.export
+leanchecker --from-export PascalEdges.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'PascalEdges.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalEdges.sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalEdges.twoBack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalEdges.depthThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalEdges.totals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalEdges.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalEdges.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalEdges.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 4917 declarations with no errors

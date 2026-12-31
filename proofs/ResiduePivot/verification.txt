@@ -1,0 +1,42 @@
+Lean 4.37.1   |   ResiduePivot.lean   |   2026-12-26 UTC
+Source SHA-256    45969f75146fb4525d720ad4006d681205a47e61dc3e997845b7934486880499
+Export SHA-256    3d1ed249b9ca6efb81086550720899f77b43805a11a822156222c57e15d2f840
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +ResiduePivot:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/ResiduePivot.olean ResiduePivot.lean
+lake env leanexport ResiduePivot -- Pivot.Form.Run.disjoint Pivot.Form.Run.avoid Pivot.Form.Run.old_block Pivot.Form.Run.packing Pivot.Form.Run.bounded Pivot.Form.Run.periodic Pivot.Form.infinite Pivot.Form.residue_pivot Pivot.Form.unit_tail Pivot.Form.triple_eq Pivot.Form.all_triples Pivot.Form.forty_nine > ResiduePivot.export
+leanchecker --from-export ResiduePivot.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'Pivot.Form.Run.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.Form.Run.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.Form.Run.old_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.Form.Run.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.Form.Run.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.Form.Run.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.Form.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.Form.residue_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.Form.unit_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.Form.triple_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.Form.all_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.Form.forty_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 7035 declarations with no errors

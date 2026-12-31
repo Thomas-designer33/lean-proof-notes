@@ -1,0 +1,32 @@
+Lean 4.37.1   |   RealBound.lean   |   2026-12-26 UTC
+Source SHA-256    0ac63d7f07861470267b381f6839350dd41c640de70792d2284c3b19b7ed36e4
+Export SHA-256    000e33c5025845e00d73ebb7b1e286a8c0cc3c80f97185bde3e3974c6f3e35ac
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+First run lake update in the extracted directory. The project pins mathlib
+to v4.37.1. Then run lake build +A403651:olean. Use the commands below.
+Locally the same pinned packages were provided via LEAN_PATH.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/RealBound.olean RealBound.lean
+lake env leanexport RealBound -- Greedy.real_bounds Greedy.exact_order Greedy.conjectured_error > RealBound.export
+leanchecker --from-export RealBound.export
+nanoda_bin RealBound-nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'Greedy.real_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.exact_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.conjectured_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 18190 declarations with no errors

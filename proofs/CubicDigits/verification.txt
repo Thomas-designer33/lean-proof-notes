@@ -1,0 +1,35 @@
+Lean 4.37.1   |   CubicDigits.lean   |   2026-12-27 UTC
+Source SHA-256    efa6595f96d1398abb4a648e20ec5981006b4b43010abb6d88a8a310e359caf0
+Export SHA-256    b1d5912f02633650eeac820c98b73333418a9eb425caa08bf57f813fcc9bdb9d
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +CubicDigits:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/CubicDigits.olean CubicDigits.lean
+lake env leanexport CubicDigits -- CubicDigits.integral CubicDigits.multiple CubicDigits.cubic CubicDigits.wave CubicDigits.oddPositions > CubicDigits.export
+leanchecker --from-export CubicDigits.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'CubicDigits.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDigits.multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDigits.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDigits.wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDigits.oddPositions' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 18154 declarations with no errors

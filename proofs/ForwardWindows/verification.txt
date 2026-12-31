@@ -1,0 +1,39 @@
+Lean 4.37.1   |   ForwardWindows.lean   |   2026-12-26 UTC
+Source SHA-256    d7fc4c3f9bb8c9c1006ad4f14db913936287f9efd8146551e98a3d05c96ccedd
+Export SHA-256    1917855f7df25d3ad8e90488f04e0f5d961935f8efdf6903ee0878ddaeac903f
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +ForwardWindows:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/ForwardWindows.olean ForwardWindows.lean
+lake env leanexport ForwardWindows -- Forward.Rule.infinite Forward.Rule.Run.supply Forward.Rule.Run.demand Forward.Rule.Run.bounded Forward.Rule.Run.periodic Forward.by_parts Forward.Signed.value_eq Forward.Signed.greedy_iff Forward.Signed.sum_one > ForwardWindows.export
+leanchecker --from-export ForwardWindows.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'Forward.Rule.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forward.Rule.Run.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forward.Rule.Run.demand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forward.Rule.Run.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forward.Rule.Run.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forward.by_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forward.Signed.value_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forward.Signed.greedy_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forward.Signed.sum_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 7023 declarations with no errors

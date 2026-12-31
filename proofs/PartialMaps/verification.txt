@@ -1,0 +1,33 @@
+Lean 4.37.1   |   PartialMaps.lean   |   2026-12-27 UTC
+Source SHA-256    4535e16aa88ff98d9eafd585530953a62b6f974a0e5f99473271697ba03084da
+Export SHA-256    7ef9838584e0bba50da5230f7ff0a3d43fff98ff326a7eb18e1788140a39db6c
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +PartialMaps:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/PartialMaps.olean PartialMaps.lean
+lake env leanexport PartialMaps -- PartialMaps.deletion PartialMaps.critzer PartialMaps.firstColumn > PartialMaps.export
+leanchecker --from-export PartialMaps.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'PartialMaps.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartialMaps.critzer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartialMaps.firstColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 8345 declarations with no errors

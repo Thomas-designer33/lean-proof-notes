@@ -1,0 +1,37 @@
+Lean 4.37.1   |   TriangleShift.lean   |   2026-12-27 UTC
+Source SHA-256    647541cad78907ea4aa2c259db62bff5262790801d16cd85df286611bbacc3a0
+Export SHA-256    4be419831448db2485fb3ac4c22243295162c566e1e6228b293c34a05a56aa83
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +TriangleShift:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/TriangleShift.olean TriangleShift.lean
+lake env leanexport TriangleShift -- TriangleShift.odd TriangleShift.marcus TriangleShift.noThree TriangleShift.candidate TriangleShift.tight TriangleShift.twins TriangleShift.size > TriangleShift.export
+leanchecker --from-export TriangleShift.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'TriangleShift.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleShift.marcus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleShift.noThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleShift.candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleShift.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleShift.twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleShift.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 5153 declarations with no errors

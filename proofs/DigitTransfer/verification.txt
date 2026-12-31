@@ -1,0 +1,37 @@
+Lean 4.37.1   |   DigitTransfer.lean   |   2026-12-27 UTC
+Source SHA-256    ed215afd4403ff91af07284a77420291566c96573ca34bd46f70dac88e6b44c1
+Export SHA-256    708ebb32c8f94c488f0f0b0159dab27fb263571ea52f3bf7fa7b3c638e916d04
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +DigitTransfer:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/DigitTransfer.olean DigitTransfer.lean
+lake env leanexport DigitTransfer -- DigitTransfer.transfer DigitTransfer.noThree DigitTransfer.noTwo DigitTransfer.witness DigitTransfer.least DigitTransfer.cubic DigitTransfer.A287076 > DigitTransfer.export
+leanchecker --from-export DigitTransfer.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'DigitTransfer.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitTransfer.noThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitTransfer.noTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitTransfer.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitTransfer.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitTransfer.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitTransfer.A287076' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 13713 declarations with no errors

@@ -1,0 +1,41 @@
+Lean 4.37.1   |   DyadicWord.lean   |   2026-12-26 UTC
+Source SHA-256    628982713ab78c95c554c7824094faaeff5b6fb5d6f072905193b7194c08e7f1
+Export SHA-256    3ca9f3ec12935b8bdc6faa29bc7023f78f9e881f93c9c093c22469a110a2ccfc
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +DyadicWord:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/DyadicWord.olean DyadicWord.lean
+lake env leanexport DyadicWord -- Dyadic.pair_mark Dyadic.Certificate.step Dyadic.Certificate.repeated Dyadic.Setup.sound Dyadic.Setup.full Dyadic.Setup.length_eq Dyadic.Setup.span_eq Dyadic.Setup.certificate Dyadic.Setup.primitive Dyadic.density_bound Dyadic.dyadic_conjecture > DyadicWord.export
+leanchecker --from-export DyadicWord.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'Dyadic.pair_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyadic.Certificate.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyadic.Certificate.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyadic.Setup.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyadic.Setup.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyadic.Setup.length_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyadic.Setup.span_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyadic.Setup.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyadic.Setup.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyadic.density_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyadic.dyadic_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 5422 declarations with no errors

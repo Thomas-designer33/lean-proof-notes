@@ -1,0 +1,39 @@
+Lean 4.37.1   |   CorrectedShifts.lean   |   2026-12-27 UTC
+Source SHA-256    b8aec036170bfc108466e96e2c9df2be4ba23dd2c5b9e37fa90f1563c10515d5
+Export SHA-256    c379c0f2c14891d11f9375f69183b7b37dcc56206733fb2ef7e1d9196dee11ad
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +CorrectedShifts:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/CorrectedShifts.olean CorrectedShifts.lean
+lake env leanexport CorrectedShifts -- CorrectedShifts.formula CorrectedShifts.shiftA CorrectedShifts.shiftB CorrectedShifts.recurrences CorrectedShifts.membership CorrectedShifts.badModulus CorrectedShifts.badLag CorrectedShifts.solution CorrectedShifts.uniqueness > CorrectedShifts.export
+leanchecker --from-export CorrectedShifts.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'CorrectedShifts.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrectedShifts.shiftA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrectedShifts.shiftB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrectedShifts.recurrences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrectedShifts.membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrectedShifts.badModulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrectedShifts.badLag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrectedShifts.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrectedShifts.uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 5561 declarations with no errors

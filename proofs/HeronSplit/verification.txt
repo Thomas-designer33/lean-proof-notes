@@ -1,0 +1,34 @@
+Lean 4.37.1   |   HeronSplit.lean   |   2026-12-27 UTC
+Source SHA-256    cce6e411565b91a03a12c22db49c1277afe6abf57db7f094e7e1f7363bd075a9
+Export SHA-256    12376e5bb10981c57e1bad835e2779876026d431530b13857830780b553fa12f
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +HeronSplit:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/HeronSplit.olean HeronSplit.lean
+lake env leanexport HeronSplit -- HeronSplit.triangle HeronSplit.denominator HeronSplit.diagonal HeronSplit.lau > HeronSplit.export
+leanchecker --from-export HeronSplit.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'HeronSplit.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeronSplit.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeronSplit.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeronSplit.lau' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 10892 declarations with no errors

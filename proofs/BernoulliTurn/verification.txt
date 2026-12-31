@@ -1,0 +1,37 @@
+Lean 4.37.1   |   BernoulliTurn.lean   |   2026-12-27 UTC
+Source SHA-256    64d870451e6b6317ce97df1b20a40b17ec92574039432f69f51749b1672410b3
+Export SHA-256    c1427a2d453a2bc02f337d7b6b85d448fa342457307c1400afa33a6b526e06dd
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +BernoulliTurn:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/BernoulliTurn.olean BernoulliTurn.lean
+lake env leanexport BernoulliTurn -- BernoulliTurn.envelope BernoulliTurn.growing BernoulliTurn.initial BernoulliTurn.sandwich BernoulliTurn.sign BernoulliTurn.sharp BernoulliTurn.between > BernoulliTurn.export
+leanchecker --from-export BernoulliTurn.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'BernoulliTurn.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BernoulliTurn.growing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BernoulliTurn.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BernoulliTurn.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BernoulliTurn.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BernoulliTurn.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BernoulliTurn.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 47854 declarations with no errors

@@ -1,0 +1,36 @@
+Lean 4.37.1   |   OddRulers.lean   |   2026-12-27 UTC
+Source SHA-256    9c31f0db3f6b6d1a226dd1c396bbc13d91dfac8f7f6059148c0adb6362c8ebee
+Export SHA-256    2753307dcb6824c4ddf915b2755ea5e3f4e2dc1edaa5648a2eca3ca4610e3a17
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +OddRulers:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/OddRulers.olean OddRulers.lean
+lake env leanexport OddRulers -- OddRulers.increasing OddRulers.union OddRulers.closed OddRulers.recurrence OddRulers.generating OddRulers.denominator > OddRulers.export
+leanchecker --from-export OddRulers.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'OddRulers.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddRulers.union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddRulers.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddRulers.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddRulers.generating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddRulers.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 10052 declarations with no errors

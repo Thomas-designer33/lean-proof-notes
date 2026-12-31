@@ -1,0 +1,39 @@
+Lean 4.37.1   |   ChebyshevBlocks.lean   |   2026-12-26 UTC
+Source SHA-256    e6897298f059c089c405eb03e7d7de6ef8a1b2657b35cdd0f571b398b92efa62
+Export SHA-256    d9d209d0c30e1fdcebedf59b03e5d9df5332d23ac0905a22d402ef8ec603938e
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +ChebyshevBlocks:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/ChebyshevBlocks.olean ChebyshevBlocks.lean
+lake env leanexport ChebyshevBlocks -- HalfBlock.Shape.formula HalfBlock.Shape.reject HalfBlock.Shape.run HalfBlock.Shape.necessary HalfBlock.criterion HalfBlock.descending_moment HalfBlock.cheb_shape HalfBlock.cheb_paired HalfBlock.chebyshev_blocks > ChebyshevBlocks.export
+leanchecker --from-export ChebyshevBlocks.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'HalfBlock.Shape.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBlock.Shape.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBlock.Shape.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBlock.Shape.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBlock.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBlock.descending_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBlock.cheb_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBlock.cheb_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBlock.chebyshev_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 9526 declarations with no errors

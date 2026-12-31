@@ -1,0 +1,42 @@
+Lean 4.37.1   |   Residue28.lean   |   2026-12-26 UTC
+Source SHA-256    21364e1bf8c00339298467a3161b75b724e43d0e506a1c647e5aea93c65c065d
+Export SHA-256    6745a68308ee4ae8214e50d2d92ac8f8157ffaf1f20961f06ad510f8e5bd553d
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +Residue28:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/Residue28.olean Residue28.lean
+lake env leanexport Residue28 -- Gaps.Residue.four Gaps.Residue.four_one Gaps.Residue.four_two Gaps.Residue.four_three Gaps.Residue.exclusive Gaps.Residue.isolated_four Gaps.Residue.doubling Gaps.Residue.class28 Gaps.Residue.class12 Gaps.Residue.class20 Gaps.Residue.classes128 Gaps.Residue.generated > Residue28.export
+leanchecker --from-export Residue28.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'Gaps.Residue.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Residue.four_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Residue.four_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Residue.four_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Residue.exclusive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Residue.isolated_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Residue.doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Residue.class28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Residue.class12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Residue.class20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Residue.classes128' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Residue.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 4235 declarations with no errors

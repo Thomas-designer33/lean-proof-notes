@@ -1,0 +1,36 @@
+Lean 4.37.1   |   BitDescent.lean   |   2026-12-27 UTC
+Source SHA-256    51763163df675b973b3d66d5084b258419cd9da81a54fa5fc33e7c6769369615
+Export SHA-256    f898079f037b54777eb7a9ed9ffec38bb2a9b2046419ecb3c12992d58827cd5e
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +BitDescent:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/BitDescent.olean BitDescent.lean
+lake env leanexport BitDescent -- BitDescent.sparse BitDescent.quotientShape BitDescent.orbit BitDescent.ordered BitDescent.everyPositive BitDescent.eventuallyThree > BitDescent.export
+leanchecker --from-export BitDescent.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'BitDescent.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitDescent.quotientShape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitDescent.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitDescent.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitDescent.everyPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitDescent.eventuallyThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 5587 declarations with no errors

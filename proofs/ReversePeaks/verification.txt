@@ -1,0 +1,37 @@
+Lean 4.37.1   |   ReversePeaks.lean   |   2026-12-27 UTC
+Source SHA-256    19347aea98dc115a09a6e1dace213658eb59040d3b0dd62c3e5a48d72ea2896d
+Export SHA-256    88810a6168ca2b1e36769ce1f3196fa10bcdb1db8da5f2d29db18fbd76600c7d
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +ReversePeaks:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/ReversePeaks.olean ReversePeaks.lean
+lake env leanexport ReversePeaks -- ReversePeaks.original ReversePeaks.evenZero ReversePeaks.reduceOdd ReversePeaks.wave ReversePeaks.closed ReversePeaks.descending ReversePeaks.first > ReversePeaks.export
+leanchecker --from-export ReversePeaks.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'ReversePeaks.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversePeaks.evenZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversePeaks.reduceOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversePeaks.wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversePeaks.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversePeaks.descending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversePeaks.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 5762 declarations with no errors

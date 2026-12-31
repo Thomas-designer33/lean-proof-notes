@@ -1,0 +1,39 @@
+Lean 4.37.1   |   CatalanWindows.lean   |   2026-12-27 UTC
+Source SHA-256    b51e8797f9aa901c171f33ce1c696eaaf8171bac5825c90248d6c061b5333d21
+Export SHA-256    73e6868d110b692858b14d1c896ebd060fb40d856a74d405b5d7d0feeadd2caf
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +CatalanWindows:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/CatalanWindows.olean CatalanWindows.lean
+lake env leanexport CatalanWindows -- CatalanWindows.lower CatalanWindows.upper CatalanWindows.growth CatalanWindows.first CatalanWindows.second CatalanWindows.exactly CatalanWindows.nonempty CatalanWindows.separated CatalanWindows.Wu > CatalanWindows.export
+leanchecker --from-export CatalanWindows.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'CatalanWindows.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanWindows.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanWindows.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanWindows.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanWindows.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanWindows.exactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanWindows.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanWindows.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanWindows.Wu' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 7462 declarations with no errors

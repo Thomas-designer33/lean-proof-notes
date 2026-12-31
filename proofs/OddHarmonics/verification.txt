@@ -1,0 +1,35 @@
+Lean 4.37.1   |   OddHarmonics.lean   |   2026-12-27 UTC
+Source SHA-256    4b2efa9ed7fd2b038a1500fa0982634311d2fd4e41c0d3a9878810bb7dc8c1b0
+Export SHA-256    c1a1adb903f2838a90de652bc8f012466231f1a1d5bff0516cb8095178f32ab9
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +OddHarmonics:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/OddHarmonics.olean OddHarmonics.lean
+lake env leanexport OddHarmonics -- OddHarmonics.shift OddHarmonics.step OddHarmonics.parameter OddHarmonics.value OddHarmonics.bala > OddHarmonics.export
+leanchecker --from-export OddHarmonics.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'OddHarmonics.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddHarmonics.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddHarmonics.parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddHarmonics.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddHarmonics.bala' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 6259 declarations with no errors

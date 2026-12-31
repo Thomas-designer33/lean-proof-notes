@@ -1,0 +1,38 @@
+Lean 4.37.1   |   StrideEdges.lean   |   2026-12-27 UTC
+Source SHA-256    ec062319de1cb2c802791eea0ad72cc556384369a217cd7fdd74393e897bdfe2
+Export SHA-256    86be0fa98e7ebec75dd31fe5f641179c18398f38eae526cf35b71f6e40b5aac1
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +StrideEdges:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/StrideEdges.olean StrideEdges.lean
+lake env leanexport StrideEdges -- StrideEdges.scale StrideEdges.thirdLeft StrideEdges.thirdRight StrideEdges.second StrideEdges.oddRight StrideEdges.fifthLeft StrideEdges.gapFour StrideEdges.gapFive > StrideEdges.export
+leanchecker --from-export StrideEdges.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'StrideEdges.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrideEdges.thirdLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrideEdges.thirdRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrideEdges.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrideEdges.oddRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrideEdges.fifthLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrideEdges.gapFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrideEdges.gapFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 2815 declarations with no errors

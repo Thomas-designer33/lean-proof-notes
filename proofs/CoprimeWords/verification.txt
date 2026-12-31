@@ -1,0 +1,37 @@
+Lean 4.37.1   |   CoprimeWords.lean   |   2026-12-27 UTC
+Source SHA-256    5247a94ddbe5db4011fc65b0b243fd0f5db0cbbe2aa6dda6fd9dfaf1b3eb1e7b
+Export SHA-256    0d2e70ed62f438754fd96f824d0b50b1e8a49b5421c466e26f3c27a3db0a3c79
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +CoprimeWords:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/CoprimeWords.olean CoprimeWords.lean
+lake env leanexport CoprimeWords -- CoprimeWords.total CoprimeWords.entries CoprimeWords.injective CoprimeWords.surjective CoprimeWords.formula CoprimeWords.layer CoprimeWords.transform > CoprimeWords.export
+leanchecker --from-export CoprimeWords.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'CoprimeWords.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoprimeWords.entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoprimeWords.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoprimeWords.surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoprimeWords.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoprimeWords.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoprimeWords.transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 8773 declarations with no errors

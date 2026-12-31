@@ -1,0 +1,43 @@
+Lean 4.37.1   |   HalfAnimals.lean   |   2026-12-27 UTC
+Source SHA-256    0bb74677f7db614fc83fe137caadd8de5f2b41ceaa3e2ab84f06fcebe35ab5d0
+Export SHA-256    d91f66b8c8a4964b34046ad9e4d3d7096e2fc8cc60103e84f058749218ab1acc
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +HalfAnimals:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/HalfAnimals.olean HalfAnimals.lean
+lake env leanexport HalfAnimals -- HalfAnimals.forbid HalfAnimals.restricted_gas HalfAnimals.finite_domain HalfAnimals.Q_unit HalfAnimals.strip_formula HalfAnimals.boundary_ratio HalfAnimals.renewal HalfAnimals.A011791 HalfAnimals.step_iff HalfAnimals.encodeAnimal HalfAnimals.cardinality HalfAnimals.uniqueness HalfAnimals.main > HalfAnimals.export
+leanchecker --from-export HalfAnimals.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'HalfAnimals.forbid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfAnimals.restricted_gas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfAnimals.finite_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfAnimals.Q_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfAnimals.strip_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfAnimals.boundary_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfAnimals.renewal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfAnimals.A011791' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfAnimals.step_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfAnimals.encodeAnimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfAnimals.cardinality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfAnimals.uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfAnimals.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 11769 declarations with no errors

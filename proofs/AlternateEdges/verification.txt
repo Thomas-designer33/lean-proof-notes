@@ -1,0 +1,37 @@
+Lean 4.37.1   |   AlternateEdges.lean   |   2026-12-27 UTC
+Source SHA-256    959069d1a01a2d898b1ed7cf9bfea40ce8edafb3c36396e3a3936742fa54eadb
+Export SHA-256    3bfd7827571ffa4a4a58d49e12d2d26789d27501036897a793294ff90c3633c4
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +AlternateEdges:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/AlternateEdges.olean AlternateEdges.lean
+lake env leanexport AlternateEdges -- AlternateEdges.cassini AlternateEdges.doubling AlternateEdges.thirdProduct AlternateEdges.evenRows AlternateEdges.oddRows AlternateEdges.thirdColumn AlternateEdges.oddLinks > AlternateEdges.export
+leanchecker --from-export AlternateEdges.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'AlternateEdges.cassini' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlternateEdges.doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlternateEdges.thirdProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlternateEdges.evenRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlternateEdges.oddRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlternateEdges.thirdColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlternateEdges.oddLinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 2958 declarations with no errors

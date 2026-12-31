@@ -1,0 +1,17 @@
+name = "TranslatedLimitsNotes"
+version = "1.0.0"
+defaultTargets = ["TranslatedLimits"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+
+[[lean_lib]]
+name = "TranslatedLimits"
+
+[[lean_lib]]
+name = "RankSeries"
+
+[[lean_lib]]
+name = "TripleScale"

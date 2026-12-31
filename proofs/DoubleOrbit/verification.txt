@@ -1,0 +1,37 @@
+Lean 4.37.1   |   DoubleOrbit.lean   |   2026-12-27 UTC
+Source SHA-256    b9b2eb60c5b39a1227cb2837e1dc92fd44f1549cf90da61715107a9360608ecf
+Export SHA-256    ee076cbaf0c073b7ee5904cd9411ba18ebfd476f7015d863ea2b768e0419da46
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +DoubleOrbit:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/DoubleOrbit.olean DoubleOrbit.lean
+lake env leanexport DoubleOrbit -- DoubleOrbit.normalize DoubleOrbit.reduce DoubleOrbit.approximation DoubleOrbit.formula DoubleOrbit.on_powers DoubleOrbit.off_powers DoubleOrbit.A372536 > DoubleOrbit.export
+leanchecker --from-export DoubleOrbit.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'DoubleOrbit.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleOrbit.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleOrbit.approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleOrbit.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleOrbit.on_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleOrbit.off_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleOrbit.A372536' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 15922 declarations with no errors

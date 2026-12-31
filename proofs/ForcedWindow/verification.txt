@@ -1,0 +1,39 @@
+Lean 4.37.1   |   ForcedWindow.lean   |   2026-12-26 UTC
+Source SHA-256    802821cfa9054bc9f11e57ffe3c317345e162ff313e7ad6be04680c479b8655f
+Export SHA-256    751776191c675bc50817c3eb414e88aa303008b4f30c39d4948576c76cc3b1a8
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +ForcedWindow:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/ForcedWindow.olean ForcedWindow.lean
+lake env leanexport ForcedWindow -- Gaps.Window.split_double Gaps.Window.short_preimage Gaps.Window.not_two_more Gaps.Window.characterization Gaps.Window.local_rule Gaps.Window.forced_window Gaps.Window.generated Gaps.Window.witness_occurs Gaps.Window.generated_infinite > ForcedWindow.export
+leanchecker --from-export ForcedWindow.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'Gaps.Window.split_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Window.short_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Window.not_two_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Window.characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Window.local_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Window.forced_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Window.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Window.witness_occurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Window.generated_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 4227 declarations with no errors

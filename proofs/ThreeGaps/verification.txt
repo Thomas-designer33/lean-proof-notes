@@ -1,0 +1,39 @@
+Lean 4.37.1   |   ThreeGaps.lean   |   2026-12-26 UTC
+Source SHA-256    464abf9350c9294b283d5f326d7e2a55f243753ea7b3270263f3cff8ec439d8d
+Export SHA-256    dd6bbbd7d4e7ed4135083e89c75d0e8bdf5c30abbcbdcf8351a68370df69b2a0
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +ThreeGaps:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/ThreeGaps.olean ThreeGaps.lean
+lake env leanexport ThreeGaps -- Gaps.Pair.infinite Gaps.Pair.holes Gaps.Pair.two_large Gaps.Pair.near_double Gaps.Pair.two_four Gaps.Pair.sharp11_13 Gaps.Pair.sharp13_44 Gaps.Pair.sharp12_13 Gaps.Pair.three_examples > ThreeGaps.export
+leanchecker --from-export ThreeGaps.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'Gaps.Pair.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Pair.holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Pair.two_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Pair.near_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Pair.two_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Pair.sharp11_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Pair.sharp13_44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Pair.sharp12_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Pair.three_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 4008 declarations with no errors

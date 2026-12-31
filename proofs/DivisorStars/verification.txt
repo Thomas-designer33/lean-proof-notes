@@ -1,0 +1,35 @@
+Lean 4.37.1   |   DivisorStars.lean   |   2026-12-27 UTC
+Source SHA-256    ac8f5026b23cf35d07954399250f231cd4dce58b1c1125572a4d525bb68a1e8d
+Export SHA-256    95d57439136ddba272486dea99b41f57795ec60097948ee62e440df97d9dfced
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +DivisorStars:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/DivisorStars.olean DivisorStars.lean
+lake env leanexport DivisorStars -- DivisorStars.valid_iff DivisorStars.saved DivisorStars.stars DivisorStars.Karttunen DivisorStars.equality > DivisorStars.export
+leanchecker --from-export DivisorStars.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'DivisorStars.valid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorStars.saved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorStars.stars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorStars.Karttunen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorStars.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 5963 declarations with no errors

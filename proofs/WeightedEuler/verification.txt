@@ -1,0 +1,32 @@
+Lean 4.37.1   |   WeightedEuler.lean   |   2026-12-27 UTC
+Source SHA-256    5afc780a2a233cc08c8a15e8982dbc88e24a82b240f3e544deb060ba476a39cd
+Export SHA-256    2238ce065174e1a6ff0a4c839d03dcc9d87c8a1a758a2655be01743a2c36476a
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +WeightedEuler:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/WeightedEuler.olean WeightedEuler.lean
+lake env leanexport WeightedEuler -- WeightedEuler.transform WeightedEuler.bala > WeightedEuler.export
+leanchecker --from-export WeightedEuler.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'WeightedEuler.transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedEuler.bala' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 8850 declarations with no errors

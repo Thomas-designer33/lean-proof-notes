@@ -1,0 +1,35 @@
+Lean 4.37.1   |   StirlingCut.lean   |   2026-12-27 UTC
+Source SHA-256    046e141fe31ba61a10dd9048a4068f60d50d772cc12e51167d900560aa67cc82
+Export SHA-256    af2e0bd32bd603b512f0e86ae899801bfec2915aa42e6eb831a6ad6a0bb3c1fa
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +StirlingCut:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/StirlingCut.olean StirlingCut.lean
+lake env leanexport StirlingCut -- StirlingCut.weight StirlingCut.scaled StirlingCut.optimal StirlingCut.last StirlingCut.finer > StirlingCut.export
+leanchecker --from-export StirlingCut.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'StirlingCut.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StirlingCut.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StirlingCut.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StirlingCut.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StirlingCut.finer' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 5068 declarations with no errors

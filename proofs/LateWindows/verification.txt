@@ -1,0 +1,43 @@
+Lean 4.37.1   |   LateWindows.lean   |   2026-12-26 UTC
+Source SHA-256    3caa28cd39625dcd423b9ee816e868e1c8f2ccc3a27d0526dc2b543c8f78cb2d
+Export SHA-256    f33accefaf34756a86b67a786f6b73703528c44c76f67a170667ba675be6b4bd
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +LateWindows:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/LateWindows.olean LateWindows.lean
+lake env leanexport LateWindows -- Later.Late.amount_val Later.Late.reserve_val Later.Late.remote Later.Pattern.safe Later.Pattern.first Later.Late.dichotomy Later.quartic Later.even_later Later.odd_balance Later.odd_test Later.switch Later.periodic Later.quintic > LateWindows.export
+leanchecker --from-export LateWindows.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'Later.Late.amount_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Later.Late.reserve_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Later.Late.remote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Later.Pattern.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Later.Pattern.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Later.Late.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Later.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Later.even_later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Later.odd_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Later.odd_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Later.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Later.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Later.quintic' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 10586 declarations with no errors

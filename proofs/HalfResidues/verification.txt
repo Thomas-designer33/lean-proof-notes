@@ -1,0 +1,34 @@
+Lean 4.37.1   |   HalfResidues.lean   |   2026-12-27 UTC
+Source SHA-256    01aefa6080f0f5dd2d09b80ee34e2a42c2c4bf4b0e0118f5f4faf1f62bb6483e
+Export SHA-256    caff84259238c93002881f17c70c4d5e1290c57a09958f798098928b16f07f01
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +HalfResidues:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/HalfResidues.olean HalfResidues.lean
+lake env leanexport HalfResidues -- HalfResidues.source HalfResidues.quotient HalfResidues.hitsFib HalfResidues.hitsPell > HalfResidues.export
+leanchecker --from-export HalfResidues.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'HalfResidues.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfResidues.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfResidues.hitsFib' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfResidues.hitsPell' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 5064 declarations with no errors

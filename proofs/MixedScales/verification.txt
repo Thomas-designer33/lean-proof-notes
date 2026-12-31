@@ -1,0 +1,40 @@
+Lean 4.37.1   |   MixedScales.lean   |   2026-12-27 UTC
+Source SHA-256    11ec16bcc632c1a5217b9c4a750e93ba9a115c77c852a68a2b7573f37bb52b73
+Export SHA-256    0fc453af81f380de30c031a0869cfdd10a131c4079e456aa9b2859c91f34203d
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +MixedScales:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/MixedScales.olean MixedScales.lean
+lake env leanexport MixedScales -- Mixed.Run.middle_iff Mixed.Run.holes Mixed.Run.aperiodic Mixed.Run.automatic Mixed.Run.indispensable Mixed.independent Mixed.mass Mixed.mixed_counterexample Mixed.Run.removing_changes Mixed.no_dichotomy > MixedScales.export
+leanchecker --from-export MixedScales.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'Mixed.Run.middle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Run.holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Run.aperiodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Run.automatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Run.indispensable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.mixed_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Run.removing_changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.no_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 7561 declarations with no errors

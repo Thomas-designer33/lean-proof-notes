@@ -1,0 +1,36 @@
+Lean 4.37.1   |   BitDeficit.lean   |   2026-12-27 UTC
+Source SHA-256    8bac228a394fead1fccfa3d53f3be783c5dfe079a567dee86015ee4638d41f62
+Export SHA-256    35f42ff0eff7665cb0392be91f0e902854b86817dac736138194afa4aae88a9f
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +BitDeficit:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/BitDeficit.olean BitDeficit.lean
+lake env leanexport BitDeficit -- BitDeficit.coeffWord BitDeficit.uniqueBlock BitDeficit.bound BitDeficit.positive BitDeficit.onlyOne BitDeficit.stop > BitDeficit.export
+leanchecker --from-export BitDeficit.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'BitDeficit.coeffWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitDeficit.uniqueBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitDeficit.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitDeficit.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitDeficit.onlyOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitDeficit.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 11039 declarations with no errors

@@ -1,0 +1,36 @@
+Lean 4.37.1   |   A393170.lean   |   2026-12-26 UTC
+Source SHA-256    2bf9a273b1feae75ce149681897d28e210b2865bb9aeff422d007060d74afe22
+Export SHA-256    52773c6f8ef1d3341de0ffb41d3358afc14b2619381f41dfd37c9dbdaf5fa2d9
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+On a POSIX shell put the pinned Lean distribution on PATH. In PowerShell
+7.4 or later, replace the export of LEAN_PATH with
+$env:LEAN_PATH = (Get-Location).Path.
+
+lean -j14 -DwarningAsError=true -o A393170.olean A393170.lean
+export LEAN_PATH="$PWD"
+leanexport A393170 -- Hanna.existence_unique Hanna.parameter_criterion Hanna.same_as_hanna Hanna.odd_iff_power Hanna.hanna_mod_four Hanna.hanna_square_mod_four > A393170.export
+leanchecker --from-export A393170.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'Hanna.existence_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanna.parameter_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanna.same_as_hanna' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanna.odd_iff_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanna.hanna_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanna.hanna_square_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 1940 declarations with no errors

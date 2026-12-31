@@ -1,0 +1,36 @@
+Lean 4.37.1   |   SecantShift.lean   |   2026-12-27 UTC
+Source SHA-256    3ce90dd0913a6e1283610a29486f10ed7cd3ea106b0a9bddc607dd92ac4063fa
+Export SHA-256    1059cc683c2f6465add685956e069fe9e03d71b12056aefcc7b663be2a6fe87d
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +SecantShift:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/SecantShift.olean SecantShift.lean
+lake env leanexport SecantShift -- SecantShift.intA SecantShift.intW SecantShift.generating SecantShift.expansion SecantShift.congruence SecantShift.ernst > SecantShift.export
+leanchecker --from-export SecantShift.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'SecantShift.intA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecantShift.intW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecantShift.generating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecantShift.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecantShift.congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecantShift.ernst' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 11038 declarations with no errors

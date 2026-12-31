@@ -1,0 +1,37 @@
+Lean 4.37.1   |   BoundedGaps.lean   |   2026-12-26 UTC
+Source SHA-256    f245598c69b5cf994bbb3ec09befa1048f26ed32e43bcc76e23fe6bd9022638e
+Export SHA-256    8048079c8a52249f1ee1b0e3ab0510c169087d8d5397848e556e26e8cc725688
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +BoundedGaps:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/BoundedGaps.olean BoundedGaps.lean
+lake env leanexport BoundedGaps -- Gaps.Form.Greedy.crude Gaps.Form.Greedy.no_block Gaps.Form.Greedy.eventual_old Gaps.Form.Greedy.bounded Gaps.Form.bounded_gaps Gaps.Form.can_extend Gaps.Form.infinite_of_last_ne_one > BoundedGaps.export
+leanchecker --from-export BoundedGaps.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'Gaps.Form.Greedy.crude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Form.Greedy.no_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Form.Greedy.eventual_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Form.Greedy.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Form.bounded_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Form.can_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps.Form.infinite_of_last_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 6889 declarations with no errors

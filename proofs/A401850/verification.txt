@@ -1,0 +1,35 @@
+Lean 4.37.1   |   A401850.lean   |   2026-12-26 UTC
+Source SHA-256    a2ad22c7e34e224263e244980a909674a1662bf09bc9dc757a4fa78fca16f8c9
+Export SHA-256    8996a9fd1edd88fb85cdbe8220ffa50acf273a3e9b59f9204872ea88abd42638
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+On a POSIX shell put the pinned Lean distribution on PATH. In PowerShell
+7.4 or later, replace the export of LEAN_PATH with
+$env:LEAN_PATH = (Get-Location).Path.
+
+lean -j14 -DwarningAsError=true -o A401850.olean A401850.lean
+export LEAN_PATH="$PWD"
+leanexport A401850 -- Lattice.edge_count Lattice.divisible_by_eight Lattice.lower_bound Lattice.squarefree_count Lattice.positive_iff > A401850.export
+leanchecker --from-export A401850.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'Lattice.edge_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lattice.divisible_by_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lattice.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lattice.squarefree_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lattice.positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 4350 declarations with no errors

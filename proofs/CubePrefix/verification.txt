@@ -1,0 +1,39 @@
+Lean 4.37.1   |   CubePrefix.lean   |   2026-12-27 UTC
+Source SHA-256    a1e71961fbc57ead548a018c75f148db441ba8b1cba0c89a74041f658237a860
+Export SHA-256    da1fb53a7db2518e40df7b2c15dcb01a3526ef829c7a2fc9faa5f7fcd73a8fbd
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +CubePrefix:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/CubePrefix.olean CubePrefix.lean
+lake env leanexport CubePrefix -- CubePrefix.digits CubePrefix.interval CubePrefix.even CubePrefix.odd CubePrefix.all CubePrefix.digitTest CubePrefix.unbounded CubePrefix.gaps CubePrefix.extra > CubePrefix.export
+leanchecker --from-export CubePrefix.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'CubePrefix.digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubePrefix.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubePrefix.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubePrefix.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubePrefix.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubePrefix.digitTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubePrefix.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubePrefix.gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubePrefix.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 4974 declarations with no errors

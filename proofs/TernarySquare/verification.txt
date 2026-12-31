@@ -1,0 +1,36 @@
+Lean 4.37.1   |   TernarySquare.lean   |   2026-12-27 UTC
+Source SHA-256    eb745d5711b7a994e3acae554bb032bec4d9b2ca82624dd8898650b5e16727bb
+Export SHA-256    eb6a55e4b1b0f9e5e1c32789f427566d1e18103751947d6656254b4a1d665b58
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +TernarySquare:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/TernarySquare.olean TernarySquare.lean
+lake env leanexport TernarySquare -- TernarySquare.simplified TernarySquare.vanish TernarySquare.inverse TernarySquare.telescope TernarySquare.square_coeff TernarySquare.A376226 > TernarySquare.export
+leanchecker --from-export TernarySquare.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'TernarySquare.simplified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySquare.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySquare.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySquare.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySquare.square_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySquare.A376226' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 17997 declarations with no errors

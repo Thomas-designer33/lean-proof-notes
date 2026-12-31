@@ -1,0 +1,36 @@
+Lean 4.37.1   |   TwinBoxes.lean   |   2026-12-27 UTC
+Source SHA-256    a930d03581b86a387522e56d42cfbf477b681a46a6c046566284e5d661450b81
+Export SHA-256    73bac8c4e62fc3d7c8234f76389f124abf129fe9b89f24a48192ad066d24c6df
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +TwinBoxes:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/TwinBoxes.olean TwinBoxes.lean
+lake env leanexport TwinBoxes -- TwinBoxes.swap TwinBoxes.fixed_total TwinBoxes.unordered TwinBoxes.coeff_P TwinBoxes.euler TwinBoxes.series > TwinBoxes.export
+leanchecker --from-export TwinBoxes.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'TwinBoxes.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinBoxes.fixed_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinBoxes.unordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinBoxes.coeff_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinBoxes.euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinBoxes.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 16725 declarations with no errors

@@ -1,0 +1,35 @@
+Lean 4.37.1   |   TailStride.lean   |   2026-12-27 UTC
+Source SHA-256    2ae7193990ff790f51b36772d6410ccbd3c71a85f20b33f9002d649f0eb3590d
+Export SHA-256    0a7ef89aeec6539291879d31406377f1e079f1bafb4299fffb4f6d7dc5a44bae
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +TailStride:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/TailStride.olean TailStride.lean
+lake env leanexport TailStride -- TailStride.remainder TailStride.stride TailStride.fibonacci TailStride.middle TailStride.start > TailStride.export
+leanchecker --from-export TailStride.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'TailStride.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TailStride.stride' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TailStride.fibonacci' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TailStride.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TailStride.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 16279 declarations with no errors

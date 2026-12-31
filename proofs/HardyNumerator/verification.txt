@@ -1,0 +1,35 @@
+Lean 4.37.1   |   HardyNumerator.lean   |   2026-12-27 UTC
+Source SHA-256    07976db82aeb2cc272362acdc2281f486abaa01513a86f32d7261f00793cfe40
+Export SHA-256    5a494ecee9d7f95a4da3240e2869194bb0359eb5741db3549c70a9037f9efe5d
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +HardyNumerator:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/HardyNumerator.olean HardyNumerator.lean
+lake env leanexport HardyNumerator -- HardyNumerator.closed HardyNumerator.reciprocal HardyNumerator.oddNum HardyNumerator.transfer HardyNumerator.Lang > HardyNumerator.export
+leanchecker --from-export HardyNumerator.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'HardyNumerator.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardyNumerator.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardyNumerator.oddNum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardyNumerator.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardyNumerator.Lang' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 6681 declarations with no errors

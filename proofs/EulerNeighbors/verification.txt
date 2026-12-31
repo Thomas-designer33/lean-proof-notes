@@ -1,0 +1,32 @@
+Lean 4.37.1   |   EulerNeighbors.lean   |   2026-12-27 UTC
+Source SHA-256    dd102bf299d1f4b9e1da9752c451f53c26d4104c68173d24242389e420dd88bc
+Export SHA-256    7a5c4913b2500e376c15883ef7bf99bd90ddd1839746e7ae3a8dc3dcd46f0979
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +EulerNeighbors:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/EulerNeighbors.olean EulerNeighbors.lean
+lake env leanexport EulerNeighbors -- EulerNeighbors.finite EulerNeighbors.bala > EulerNeighbors.export
+leanchecker --from-export EulerNeighbors.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'EulerNeighbors.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerNeighbors.bala' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 8916 declarations with no errors

@@ -1,0 +1,37 @@
+Lean 4.37.1   |   PairedDivisors.lean   |   2026-12-27 UTC
+Source SHA-256    303d52be3321f75ed63af4cfd53235c54e00b7d2273c4a240f1832a5e62399cc
+Export SHA-256    644e7e5c136854ae2b725f6fda2ea5d90909f8bdfb718fea76b739acd93f23d4
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +PairedDivisors:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/PairedDivisors.olean PairedDivisors.lean
+lake env leanexport PairedDivisors -- PairedDivisors.balance PairedDivisors.total PairedDivisors.clear PairedDivisors.tailCoeff PairedDivisors.pairF PairedDivisors.pairG PairedDivisors.A033686 > PairedDivisors.export
+leanchecker --from-export PairedDivisors.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'PairedDivisors.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairedDivisors.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairedDivisors.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairedDivisors.tailCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairedDivisors.pairF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairedDivisors.pairG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairedDivisors.A033686' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 8553 declarations with no errors

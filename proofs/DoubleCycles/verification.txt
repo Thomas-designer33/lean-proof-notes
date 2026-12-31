@@ -1,0 +1,32 @@
+Lean 4.37.1   |   DoubleCycles.lean   |   2026-12-27 UTC
+Source SHA-256    c4612752744b2399fbe42c0d1dfb7cf45f40ab0cd3b7f7d7f26dc7b0da70c24a
+Export SHA-256    d59e6df738d19d10d06893d2fd6420a1679dcf099f8bbd9ea17e11dd972547c6
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +DoubleCycles:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/DoubleCycles.olean DoubleCycles.lean
+lake env leanexport DoubleCycles -- DoubleCycles.A295066 DoubleCycles.A295067 > DoubleCycles.export
+leanchecker --from-export DoubleCycles.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'DoubleCycles.A295066' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleCycles.A295067' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 17819 declarations with no errors

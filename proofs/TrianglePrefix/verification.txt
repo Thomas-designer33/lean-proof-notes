@@ -1,0 +1,33 @@
+Lean 4.37.1   |   TrianglePrefix.lean   |   2026-12-27 UTC
+Source SHA-256    6d1e8491805f138dfeaaa53cb4a59845dae7260af38a0f787a20db3910aefc7e
+Export SHA-256    58e437dcd0fda5e7f537fbe9e43b516ea78662aa50ca3d727068db2a44c290c3
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +TrianglePrefix:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/TrianglePrefix.olean TrianglePrefix.lean
+lake env leanexport TrianglePrefix -- TrianglePrefix.block TrianglePrefix.nearest TrianglePrefix.evenLength > TrianglePrefix.export
+leanchecker --from-export TrianglePrefix.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'TrianglePrefix.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrianglePrefix.nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrianglePrefix.evenLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 12489 declarations with no errors

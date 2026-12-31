@@ -1,0 +1,37 @@
+Lean 4.37.1   |   StripedBoard.lean   |   2026-12-27 UTC
+Source SHA-256    22497253fb905dbf9d64f6cacd15f915009f510a7cf63e0d292136b60f80320a
+Export SHA-256    de89019fe8b06f5270a67c658a03f815cea52594720f9e7cb2b24560089de2c5
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +StripedBoard:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/StripedBoard.olean StripedBoard.lean
+lake env leanexport StripedBoard -- StripedBoard.axis StripedBoard.pairing StripedBoard.construction StripedBoard.upper StripedBoard.area StripedBoard.rectangle StripedBoard.A348484 > StripedBoard.export
+leanchecker --from-export StripedBoard.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'StripedBoard.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StripedBoard.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StripedBoard.construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StripedBoard.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StripedBoard.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StripedBoard.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StripedBoard.A348484' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 6113 declarations with no errors

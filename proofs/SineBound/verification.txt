@@ -1,0 +1,37 @@
+Lean 4.37.1   |   SineBound.lean   |   2026-12-27 UTC
+Source SHA-256    5039660c4c101e3b30f8f1da51ff3a0ab16cdf67ecec41cd953d98c4ffb1f468
+Export SHA-256    5bcabc07a88fe6cf78587febc44912b8fd995fda9161dd9d35d23cc6714ad647
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +SineBound:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/SineBound.olean SineBound.lean
+lake env leanexport SineBound -- SineBound.step SineBound.ceiling SineBound.window SineBound.first SineBound.recurrence SineBound.unique SineBound.bound > SineBound.export
+leanchecker --from-export SineBound.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'SineBound.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SineBound.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SineBound.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SineBound.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SineBound.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SineBound.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SineBound.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 43570 declarations with no errors

@@ -1,0 +1,33 @@
+Lean 4.37.1   |   LatinHalves.lean   |   2026-12-27 UTC
+Source SHA-256    2a4c3f2f32f1629ea76094d7c2a90ddbcabbe8c7041cf7ca5de7dfd28a23de56
+Export SHA-256    34ea5cb2522dd2261fa663810f584ec05d64076f337b7b7ccbb7ac77195cdab0
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +LatinHalves:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/LatinHalves.olean LatinHalves.lean
+lake env leanexport LatinHalves -- LatinHalves.matched LatinHalves.evenHalf LatinHalves.impossible > LatinHalves.export
+leanchecker --from-export LatinHalves.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'LatinHalves.matched' depends on axioms: [Classical.choice, Quot.sound]
+'LatinHalves.evenHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinHalves.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+Checked 4157 declarations with no errors

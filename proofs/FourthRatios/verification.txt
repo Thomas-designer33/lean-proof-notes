@@ -1,0 +1,32 @@
+Lean 4.37.1   |   FourthRatios.lean   |   2026-12-27 UTC
+Source SHA-256    d7fd0d231e9988d5b250ee4e2328d94551c689411670cfe8e0ee3ace698c30a2
+Export SHA-256    c21c02f4d9b08b48589f9d10c6cf7710a819eabc2d75d72c60003df0ef4f7d34
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +FourthRatios:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/FourthRatios.olean FourthRatios.lean
+lake env leanexport FourthRatios -- FourthRatios.A295062 FourthRatios.A295063 > FourthRatios.export
+leanchecker --from-export FourthRatios.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'FourthRatios.A295062' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourthRatios.A295063' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 17816 declarations with no errors

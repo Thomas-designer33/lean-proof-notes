@@ -1,0 +1,36 @@
+Lean 4.37.1   |   SparseComplement.lean   |   2026-12-27 UTC
+Source SHA-256    94444d87a63b0b3141d9c57c55c8f1619b13483d5be79187e08ca9a1a0cfe482
+Export SHA-256    e4a937ac9806a9109d370ebc8791657008a8fe58c4b48c1d527fe6654ec7bea9
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +SparseComplement:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/SparseComplement.olean SparseComplement.lean
+lake env leanexport SparseComplement -- SparseComplement.small SparseComplement.pair SparseComplement.bounds SparseComplement.common SparseComplement.single SparseComplement.adjacent > SparseComplement.export
+leanchecker --from-export SparseComplement.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'SparseComplement.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseComplement.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseComplement.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseComplement.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseComplement.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseComplement.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 13527 declarations with no errors

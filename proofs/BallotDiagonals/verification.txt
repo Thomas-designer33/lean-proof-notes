@@ -1,0 +1,39 @@
+Lean 4.37.1   |   BallotDiagonals.lean   |   2026-12-27 UTC
+Source SHA-256    20ae999f8e078d25a3ffe53fbe4e3f38b882463219a2aca10d93956f3c91a3b0
+Export SHA-256    9203abf0a11912452f23a5f348241c8ddb0bec426becd8dcecc5f9ab1ffb091c
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +BallotDiagonals:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/BallotDiagonals.olean BallotDiagonals.lean
+lake env leanexport BallotDiagonals -- BallotDiagonals.scaled BallotDiagonals.quotient BallotDiagonals.ballotTriangle BallotDiagonals.all BallotDiagonals.first BallotDiagonals.second BallotDiagonals.third BallotDiagonals.fourth BallotDiagonals.fifth > BallotDiagonals.export
+leanchecker --from-export BallotDiagonals.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'BallotDiagonals.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BallotDiagonals.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BallotDiagonals.ballotTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BallotDiagonals.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BallotDiagonals.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BallotDiagonals.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BallotDiagonals.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BallotDiagonals.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BallotDiagonals.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 6689 declarations with no errors

@@ -1,0 +1,35 @@
+Lean 4.37.1   |   LogPairs.lean   |   2026-12-27 UTC
+Source SHA-256    6de8ccf4bf80aea5dfde2df1fbbd43e86b63dd1bd0b92a59762c5d9eae522793
+Export SHA-256    4ece5f644c23f75738c502976027dae30b51c5fcd693d77b2b1e6f85e176159e
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +LogPairs:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/LogPairs.olean LogPairs.lean
+lake env leanexport LogPairs -- LogPairs.region LogPairs.fibers LogPairs.marcus LogPairs.exactLevel LogPairs.increment > LogPairs.export
+leanchecker --from-export LogPairs.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'LogPairs.region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogPairs.fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogPairs.marcus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogPairs.exactLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogPairs.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 18221 declarations with no errors

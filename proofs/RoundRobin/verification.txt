@@ -1,0 +1,35 @@
+Lean 4.37.1   |   RoundRobin.lean   |   2026-12-27 UTC
+Source SHA-256    691b03f31c0e9d40ddd9f5eadb5d32e71699502fbfb3b7f53f2156a6b5239b12
+Export SHA-256    75ccae73c211bb5450f3315ee15dda0e4155f047b15bd4b998b7195a0eba3bfa
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +RoundRobin:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/RoundRobin.olean RoundRobin.lean
+lake env leanexport RoundRobin -- RoundRobin.strip RoundRobin.cubic RoundRobin.quartic RoundRobin.three RoundRobin.four > RoundRobin.export
+leanchecker --from-export RoundRobin.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'RoundRobin.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundRobin.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundRobin.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundRobin.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundRobin.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 8534 declarations with no errors

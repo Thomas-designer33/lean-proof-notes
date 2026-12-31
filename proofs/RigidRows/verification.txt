@@ -1,0 +1,36 @@
+Lean 4.37.1   |   RigidRows.lean   |   2026-12-27 UTC
+Source SHA-256    9ded5e061c9a801f9fb4adbfec8b5f3fa139fd7422d880079b9bb43eb5373272
+Export SHA-256    194e0a1e0728e4a4d826434e40d0b883f4f13aaeb7fcfef1b76953cd1d6bac95
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +RigidRows:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/RigidRows.olean RigidRows.lean
+lake env leanexport RigidRows -- RigidRows.residual RigidRows.accuracy RigidRows.summationByParts RigidRows.row RigidRows.both RigidRows.A194530 > RigidRows.export
+leanchecker --from-export RigidRows.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'RigidRows.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RigidRows.accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RigidRows.summationByParts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RigidRows.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RigidRows.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RigidRows.A194530' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 10206 declarations with no errors

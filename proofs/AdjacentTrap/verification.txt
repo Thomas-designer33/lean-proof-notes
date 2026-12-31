@@ -1,0 +1,40 @@
+Lean 4.37.1   |   AdjacentTrap.lean   |   2026-12-27 UTC
+Source SHA-256    969703c6128db185663ab7d51a23f820e25d16012fd2faa33a7cad0f9723df3c
+Export SHA-256    7546ad7c0489644e12fd67c59c58dd45503b2f354bf3586cf391aff23fd60280
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +AdjacentTrap:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/AdjacentTrap.olean AdjacentTrap.lean
+lake env leanexport AdjacentTrap -- Adjacent.transmission Adjacent.Run.half_density Adjacent.Run.detect Adjacent.Run.pure Adjacent.Run.at_power Adjacent.Run.sample Adjacent.Run.criterion Adjacent.Run.residues Adjacent.Run.least_period Adjacent.adjacent_trap > AdjacentTrap.export
+leanchecker --from-export AdjacentTrap.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'Adjacent.transmission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.Run.half_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.Run.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.Run.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.Run.at_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.Run.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.Run.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.Run.residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.Run.least_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.adjacent_trap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 4426 declarations with no errors

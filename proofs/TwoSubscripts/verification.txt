@@ -1,0 +1,37 @@
+Lean 4.37.1   |   TwoSubscripts.lean   |   2026-12-27 UTC
+Source SHA-256    71ce67daf1031bd6ef7b4b0dc38f7e5a7a2716feb346c755b605cb1e4f389edf
+Export SHA-256    2b982e7f1b74a2181241a97cbd2c9b3cfe5c4b85d5a950ff8cf0f914f4d001f9
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +TwoSubscripts:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/TwoSubscripts.olean TwoSubscripts.lean
+lake env leanexport TwoSubscripts -- TwoSubscripts.Pair.rank TwoSubscripts.fit TwoSubscripts.rangeA TwoSubscripts.rangeB TwoSubscripts.rangeGap TwoSubscripts.rangeDilation TwoSubscripts.wrongSlope > TwoSubscripts.export
+leanchecker --from-export TwoSubscripts.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'TwoSubscripts.Pair.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSubscripts.fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSubscripts.rangeA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSubscripts.rangeB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSubscripts.rangeGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSubscripts.rangeDilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSubscripts.wrongSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 5444 declarations with no errors

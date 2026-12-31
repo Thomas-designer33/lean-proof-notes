@@ -1,0 +1,33 @@
+Lean 4.37.1   |   BalanceMoment.lean   |   2026-12-27 UTC
+Source SHA-256    30a47748bdcf6ef038714ede3603efbf63d0d1e6f94c6e73796b4b7bf9f924a0
+Export SHA-256    76615986be1a496d2a5c30c8157204b1f56757eb8c55df35c020c19dbaea7dbb
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +BalanceMoment:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/BalanceMoment.olean BalanceMoment.lean
+lake env leanexport BalanceMoment -- BalanceMoment.energy BalanceMoment.least BalanceMoment.ten > BalanceMoment.export
+leanchecker --from-export BalanceMoment.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'BalanceMoment.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalanceMoment.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalanceMoment.ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 3666 declarations with no errors
