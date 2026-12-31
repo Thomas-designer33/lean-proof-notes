@@ -735,3 +735,7 @@ Infinitely many terms of density zero
 **181 · IncentralThirds**  
 整数面积留下的三分之一  
 The missing third in an incentral triangle
+
+**182 · HarmonicWindow**  
+每个正整数恰好出现一次或两次  
+Each positive integer appears once or twice
