@@ -707,3 +707,7 @@ How many zeros suffice for a square with many ones?
 **174 · Orthic**  
 垂足三角形漏掉的面积 83160  
 The missing orthic area 83160
+
+**175 · CenterGap**  
+两心相距整数，三边却各不相同  
+Scalene triangles with an integral distance between centers
