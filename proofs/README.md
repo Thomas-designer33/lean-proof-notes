@@ -723,3 +723,7 @@ A prime distance between centers forces equal sides
 **178 · AreaFortyEight**  
 为什么面积总是 48 的倍数？  
 Why is the area always a multiple of 48?
+
+**179 · FactorialGap**  
+一个阶乘素数给出无穷多个反例  
+One factorial prime gives infinitely many counterexamples
