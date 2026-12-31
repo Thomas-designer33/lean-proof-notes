@@ -731,3 +731,7 @@ One factorial prime gives infinitely many counterexamples
 **180 · SparseTotient**  
 有无穷多项，占比却趋于零  
 Infinitely many terms of density zero
+
+**181 · IncentralThirds**  
+整数面积留下的三分之一  
+The missing third in an incentral triangle
