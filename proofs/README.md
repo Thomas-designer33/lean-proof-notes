@@ -775,3 +775,7 @@ How many earlier points are visible on a hexagonal spiral?
 **191 · KleinCrossing**  
 一条还是两条扭转边？分界恰在第 16 列  
 One twist edge or two? The change occurs at 16 columns
+
+**192 · TriangleWindow**  
+指定三角形个数，最多再添一个顶点  
+One extra vertex suffices for any triangle count

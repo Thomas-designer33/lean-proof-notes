@@ -1,0 +1,36 @@
+Lean 4.37.1   |   TriangleWindow.lean   |   2026-12-31 UTC
+Source SHA-256    53b2adb9b9f394fb164fabd718382442f07159beaf4a76d262c3929909a5a022
+Export SHA-256    576409f379ebb5d424b71a0b6de74c4413e75b9aa9f100d6081b6d2af34b5951
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +TriangleWindow:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/TriangleWindow.olean TriangleWindow.lean
+lake env leanexport TriangleWindow -- TriangleWindow.attained TriangleWindow.minimal TriangleWindow.window TriangleWindow.A400369 TriangleWindow.gap TriangleWindow.sharp > TriangleWindow.export
+leanchecker --from-export TriangleWindow.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'TriangleWindow.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleWindow.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleWindow.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleWindow.A400369' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleWindow.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleWindow.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 7124 declarations with no errors
