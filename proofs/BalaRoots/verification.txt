@@ -1,0 +1,39 @@
+Lean 4.37.1   |   BalaRoots.lean   |   2026-12-31 UTC
+Source SHA-256    c73ade9ba998760582ab08cc139c8b127bb24728572f1c5059438a51a615e07c
+Export SHA-256    170a7e06406809f9bafef027651fb1a62950c0a04b3e5f8ec5eb44f9e7999364
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +BalaRoots:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/BalaRoots.olean BalaRoots.lean
+lake env leanexport BalaRoots -- BalaRoots.inverse BalaRoots.recurrence BalaRoots.degree_row BalaRoots.monic_row BalaRoots.newton BalaRoots.determinant BalaRoots.moments BalaRoots.not_split BalaRoots.fewer_real_roots > BalaRoots.export
+leanchecker --from-export BalaRoots.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'BalaRoots.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaRoots.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaRoots.degree_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaRoots.monic_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaRoots.newton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaRoots.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaRoots.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaRoots.not_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaRoots.fewer_real_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 14567 declarations with no errors

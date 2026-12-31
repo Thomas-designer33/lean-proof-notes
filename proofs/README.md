@@ -755,3 +755,7 @@ Each large prime needs a step of its own
 **186 · HannaParity**  
 分母走完两步，奇偶性就定了  
 Two steps determine the parity
+
+**187 · BalaRoots**  
+四个系数排除全实根  
+Four coefficients rule out all-real roots
