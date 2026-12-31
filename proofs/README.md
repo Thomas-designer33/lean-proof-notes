@@ -763,3 +763,7 @@ Four coefficients rule out all-real roots
 **188 · BalaLimits**  
 非实根出现以后，正实根仍逐个收敛  
 Positive roots still converge after nonreal roots appear
+
+**189 · CrankEdge**  
+分拆三角形何时稳定？前一行缺了什么？  
+When does the partition triangle stabilize, and what is missing one row earlier?
