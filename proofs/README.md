@@ -899,3 +899,7 @@ Why the denominators jump by 26 or 28
 **222 · TernarySigns**  
 两个逆编号的差，只需翻转符号  
 A difference of inverse indices flips signs
+
+**223 · IntervalPartitions**  
+连续段能凑齐哪些整数  
+When consecutive sums cover every integer
