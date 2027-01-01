@@ -999,3 +999,7 @@ Does trimming every run change the growth constant?
 **247 · PartitionStays**  
 反转分拆后，哪些位置还相同  
 Which entries survive reversal?
+
+**248 · DigitSwap**  
+把三个计数拼起来，最后只剩一次交换  
+Three digit counts reduce to a swap

@@ -1,0 +1,38 @@
+Lean 4.37.1   |   DigitSwap.lean   |   2027-01-01 UTC
+Source SHA-256    7d2e75cb9fd145a756fba03ae5ccd6f09a9cc32c780e4d8e79dc1775cb991fc8
+Export SHA-256    d8e86abacaf729b9722df7095ea0b75a8bf616b6fc69330a2f25b6a2f658ea1f
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +DigitSwap:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/DigitSwap.olean DigitSwap.lean
+lake env leanexport DigitSwap -- DigitSwap.three_fields DigitSwap.descend DigitSwap.enter DigitSwap.transposition DigitSwap.reach DigitSwap.tail DigitSwap.A308005 DigitSwap.cycles > DigitSwap.export
+leanchecker --from-export DigitSwap.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'DigitSwap.three_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSwap.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSwap.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSwap.transposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSwap.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSwap.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSwap.A308005' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSwap.cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 5066 declarations with no errors
