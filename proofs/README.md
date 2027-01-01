@@ -783,3 +783,7 @@ One extra vertex suffices for any triangle count
 **193 · TriangleSpectrum**  
 哪些三角形个数能在给定顶点数上实现？  
 Which triangle counts are possible on n vertices?
+
+**194 · FirstMissing**  
+从零数起，第一个缺失的三角形数  
+The first missing triangle count

@@ -1,0 +1,36 @@
+Lean 4.37.1   |   FirstMissing.lean   |   2026-12-31 UTC
+Source SHA-256    7cf8c3cac3348f7be7a155ed160d0d81a4347b9cec5afab9ad1d374e48ac086c
+Export SHA-256    9f33567649127243a1beb8df76ca8e7c08cb34d315a4dc95f42adf14fff2d4ae
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +FirstMissing:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/FirstMissing.olean FirstMissing.lean
+lake env leanexport FirstMissing -- FirstMissing.cost_iff FirstMissing.peak_spec FirstMissing.cost_test FirstMissing.first_spec FirstMissing.two_term FirstMissing.subquadratic > FirstMissing.export
+leanchecker --from-export FirstMissing.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'FirstMissing.cost_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstMissing.peak_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstMissing.cost_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstMissing.first_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstMissing.two_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstMissing.subquadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 14409 declarations with no errors
