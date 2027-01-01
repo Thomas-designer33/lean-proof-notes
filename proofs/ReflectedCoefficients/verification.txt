@@ -1,0 +1,37 @@
+Lean 4.37.1   |   ReflectedCoefficients.lean   |   2027-01-01 UTC
+Source SHA-256    aa73466f587ea44bbd9eb5aa6e901e1387455e84c782fb2ef0fb2e966616bbe5
+Export SHA-256    52d8e0a26b6f7b03aa776215b76bf61384b1a0dbc57da772b9c59269a92ebda5
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +ReflectedCoefficients:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/ReflectedCoefficients.olean ReflectedCoefficients.lean
+lake env leanexport ReflectedCoefficients -- ReflectedCoefficients.mirror ReflectedCoefficients.consecutive ReflectedCoefficients.factor_center ReflectedCoefficients.normalized ReflectedCoefficients.all_parameters ReflectedCoefficients.exact_division ReflectedCoefficients.A322894 > ReflectedCoefficients.export
+leanchecker --from-export ReflectedCoefficients.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'ReflectedCoefficients.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectedCoefficients.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectedCoefficients.factor_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectedCoefficients.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectedCoefficients.all_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectedCoefficients.exact_division' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectedCoefficients.A322894' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 9644 declarations with no errors

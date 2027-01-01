@@ -959,3 +959,7 @@ Power-of-two returns beside triangular numbers
 **237 · RarestPairs**  
 两个栏目，同一个首次出现的顺序  
 Two columns, one order of first appearances
+
+**238 · ReflectedCoefficients**  
+把权重倒过来，商就是奇数  
+A reflection that forces an odd quotient
