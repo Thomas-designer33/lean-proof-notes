@@ -915,3 +915,7 @@ Counting cycles in a chain of triangles
 **226 · DiagonalPathRatio**  
 三维路径的增长率为何接近 30  
 Why the growth ratio of three-dimensional paths is near 30
+
+**227 · LadderPaths**  
+两行格子上，路径在哪一步走不动  
+When a path gets stuck on a two-row grid
