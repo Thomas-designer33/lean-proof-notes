@@ -1,0 +1,40 @@
+Lean 4.37.1   |   SafeLanding.lean   |   2027-01-01 UTC
+Source SHA-256    ba8085c510844fcd5439aeafcc3b7e5bc231c35362c7699c046457a597b1bd9c
+Export SHA-256    44a6d289fd003d87420ccc3206b45f23d1e324ba9a9e6e73201fae951141c86e
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +SafeLanding:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/SafeLanding.olean SafeLanding.lean
+lake env leanexport SafeLanding -- SafeLanding.sloane SafeLanding.exception SafeLanding.hasler SafeLanding.necessary SafeLanding.optimal SafeLanding.safe_iff SafeLanding.downward SafeLanding.descending SafeLanding.possible SafeLanding.axis > SafeLanding.export
+leanchecker --from-export SafeLanding.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'SafeLanding.sloane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SafeLanding.exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SafeLanding.hasler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SafeLanding.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SafeLanding.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SafeLanding.safe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SafeLanding.downward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SafeLanding.descending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SafeLanding.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SafeLanding.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 4627 declarations with no errors
