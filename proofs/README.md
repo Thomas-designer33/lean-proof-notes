@@ -823,3 +823,7 @@ The missing first step
 **203 · PentagonalRows**  
 整行相加，中间的乘积全消了  
 A row of telescoping products
+
+**204 · DistinctArcs**  
+为什么不交叉划分有两个短周期？  
+Why do noncrossing partitions have two short periods?

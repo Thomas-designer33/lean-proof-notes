@@ -1,0 +1,46 @@
+Lean 4.37.1   |   DistinctArcs.lean   |   2027-01-01 UTC
+Source SHA-256    6718e568bcc38a54a6bab20be251883de1f2907086ad7d67d441e14fd031ebaf
+Export SHA-256    d4225adab5764225ee29d562a885028dbfeaa9d097820497e82681f98f67f91f
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +DistinctArcs:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/DistinctArcs.olean DistinctArcs.lean
+lake env leanexport DistinctArcs -- DistinctArcs.canonical DistinctArcs.peel_planar DistinctArcs.forest_finite DistinctArcs.singleEquiv DistinctArcs.moreEquiv DistinctArcs.forest_formula DistinctArcs.kreweras DistinctArcs.expansion DistinctArcs.D_step DistinctArcs.annihilate DistinctArcs.diff_prime DistinctArcs.D_period DistinctArcs.residue DistinctArcs.multiple DistinctArcs.period DistinctArcs.kildeager > DistinctArcs.export
+leanchecker --from-export DistinctArcs.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'DistinctArcs.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctArcs.peel_planar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctArcs.forest_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctArcs.singleEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctArcs.moreEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctArcs.forest_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctArcs.kreweras' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctArcs.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctArcs.D_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctArcs.annihilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctArcs.diff_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctArcs.D_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctArcs.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctArcs.multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctArcs.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctArcs.kildeager' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 11056 declarations with no errors
