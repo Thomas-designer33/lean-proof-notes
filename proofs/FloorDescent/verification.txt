@@ -1,0 +1,38 @@
+Lean 4.37.1   |   FloorDescent.lean   |   2027-01-01 UTC
+Source SHA-256    fce2ce31ecb6b4c192473e86ad44632c3f69bf096c4e5798bc72621a15890c2a
+Export SHA-256    495c2914bca6ef4d6a41d356347937b9a40203e948e036829ce5cef753e5e007
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +FloorDescent:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/FloorDescent.olean FloorDescent.lean
+lake env leanexport FloorDescent -- FloorDescent.least_rule FloorDescent.triple FloorDescent.descent FloorDescent.A325518 FloorDescent.A325519 FloorDescent.A325520_A325521 FloorDescent.A325522 FloorDescent.A325523 > FloorDescent.export
+leanchecker --from-export FloorDescent.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'FloorDescent.least_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloorDescent.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloorDescent.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloorDescent.A325518' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloorDescent.A325519' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloorDescent.A325520_A325521' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloorDescent.A325522' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloorDescent.A325523' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 2663 declarations with no errors

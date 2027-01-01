@@ -947,3 +947,7 @@ Five gaps in the maximum multiplicity score
 **234 · SignedGaps**  
 能跳六步，为什么偏偏不能跳五步？  
 Why a complement can jump six but never five
+
+**235 · FloorDescent**  
+为什么七个数不能连续选中  
+Why seven consecutive selections are impossible
