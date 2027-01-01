@@ -1,0 +1,43 @@
+Lean 4.37.1   |   BalaPeriod.lean   |   2027-01-01 UTC
+Source SHA-256    14df0e2b96a68e3642973e47cf68329074d3ace708f1f10e71bd671c8962105d
+Export SHA-256    73e01a9b5e7e69308ae34b01c148db28d7bb4b995bc0ba2668f1f2210964d96a
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +BalaPeriod:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/BalaPeriod.olean BalaPeriod.lean
+lake env leanexport BalaPeriod -- BalaPeriod.oeis BalaPeriod.shift BalaPeriod.cube_step BalaPeriod.pure_period BalaPeriod.staircase BalaPeriod.vanishing BalaPeriod.mixed_period BalaPeriod.earliest BalaPeriod.bala BalaPeriod.weight_shift BalaPeriod.witness BalaPeriod.classification BalaPeriod.nine > BalaPeriod.export
+leanchecker --from-export BalaPeriod.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'BalaPeriod.oeis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaPeriod.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaPeriod.cube_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaPeriod.pure_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaPeriod.staircase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaPeriod.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaPeriod.mixed_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaPeriod.earliest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaPeriod.bala' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaPeriod.weight_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaPeriod.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaPeriod.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaPeriod.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 11214 declarations with no errors
