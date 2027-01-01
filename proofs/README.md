@@ -911,3 +911,7 @@ The limiting row of the partition condensation table
 **225 · PrismCycles**  
 一串三角形里有多少条环  
 Counting cycles in a chain of triangles
+
+**226 · DiagonalPathRatio**  
+三维路径的增长率为何接近 30  
+Why the growth ratio of three-dimensional paths is near 30
