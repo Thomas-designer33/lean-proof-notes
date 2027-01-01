@@ -32,4 +32,4 @@ python scripts/verify.py
 
 This checks integrity using Python 3.9 or later. To rerun Lean, see the [reproduction guide](REPRODUCE.md). The [website bundle](https://power-series-lean-notes.sparseridge256.chatgpt.site/LeanProofs.zip) tracks the current edition. For a fixed version, use this commit's [source manifest](proofs/SHA256SUMS.txt) and files.
 
-这一版本的工程合包 SHA-256 为 `a0d1e69dfe31e0a03c5d8f577afa63ca891367473f48ff33cf8d86f5d57f3acb`。网站下载链接随版本更新，需要固定版本时请使用对应的 Git 提交。题目来源与参考文献的署名见各篇末节。
+这一版本的工程合包 SHA-256 为 `6660da834760253286e6ff45ed10887eb6711f84a498ee1ad05067fdf2220069`。网站下载链接随版本更新，需要固定版本时请使用对应的 Git 提交。题目来源与参考文献的署名见各篇末节。

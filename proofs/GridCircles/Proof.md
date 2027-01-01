@@ -44,4 +44,4 @@ Extract the project and run lake update. Then run lake build. GridCircles.circle
 
 ## Source and scope
 
-Scott R. Shannon & N. J. A. Sloane · 2025-06-07 · [OEIS A384700](https://oeis.org/A384700) · [OEIS Foundation snapshot](https://github.com/oeis/oeisdata/blob/4f8efae55eb242bd19daf23c3c935f98e3160dcd/seq/A384/A384700.seq). This counts distinct circles. The numbers of intersection points and regions are separate problems. This note has not been peer reviewed and makes no claim of priority.
+Scott R. Shannon & N. J. A. Sloane · 2025-06-07 · [OEIS A384700](https://oeis.org/A384700) · [OEIS Foundation snapshot](https://github.com/oeis/oeisdata/blob/4f8efae55eb242bd19daf23c3c935f98e3160dcd/seq/A384/A384700.seq). This counts distinct circles. The numbers of intersection points and regions are separate problems. [Blake Stone](https://github.com/blakestone-x/math/blob/36097f0b8bfcf28c8d98278c40a84a2e7f72ff9c/A384700/README.md) previously proved the same formula by correcting a count of triples for concyclic quadruples. This independent proof counts by symmetry axis and distances. This note has not been peer reviewed and makes no claim of priority.
