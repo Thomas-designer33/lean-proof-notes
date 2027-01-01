@@ -831,3 +831,7 @@ Why do noncrossing partitions have two short periods?
 **205 · ChapotonBinomials**  
 多边形剖分数里的一个因子 2  
 A factor of two in polygon dissection numbers
+
+**206 · JacobsthalSwaps**  
+为什么这个排列只跳雅各布斯塔尔数？  
+Why are all the jumps Jacobsthal numbers?

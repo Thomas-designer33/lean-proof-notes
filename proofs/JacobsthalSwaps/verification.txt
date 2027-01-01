@@ -1,0 +1,49 @@
+Lean 4.37.1   |   JacobsthalSwaps.lean   |   2027-01-01 UTC
+Source SHA-256    62c7ae4a403dc4a148294ea4695ed098f3d4d2d0f4b60d2ae9d6621cd7e5477f
+Export SHA-256    b91b01e09a425da4ea2b4079556fb287316718611cbd0d8bdf2ee04566e416cd
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +JacobsthalSwaps:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/JacobsthalSwaps.olean JacobsthalSwaps.lean
+lake env leanexport JacobsthalSwaps -- JacobsthalSwaps.digit_rule JacobsthalSwaps.up_lt JacobsthalSwaps.window JacobsthalSwaps.width JacobsthalSwaps.exists_unique JacobsthalSwaps.earliest_iff JacobsthalSwaps.Greedy.involution JacobsthalSwaps.Greedy.dyadic JacobsthalSwaps.Greedy.exchange_eq JacobsthalSwaps.Greedy.copy_eq JacobsthalSwaps.sigrist JacobsthalSwaps.exact_gaps JacobsthalSwaps.mask_bits JacobsthalSwaps.mask_naf JacobsthalSwaps.unique_mask JacobsthalSwaps.bitwise JacobsthalSwaps.unique_sigrist JacobsthalSwaps.a377980 JacobsthalSwaps.a377980_strong > JacobsthalSwaps.export
+leanchecker --from-export JacobsthalSwaps.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'JacobsthalSwaps.digit_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalSwaps.up_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalSwaps.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalSwaps.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalSwaps.exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalSwaps.earliest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalSwaps.Greedy.involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalSwaps.Greedy.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalSwaps.Greedy.exchange_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalSwaps.Greedy.copy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalSwaps.sigrist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalSwaps.exact_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalSwaps.mask_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalSwaps.mask_naf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalSwaps.unique_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalSwaps.bitwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalSwaps.unique_sigrist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalSwaps.a377980' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalSwaps.a377980_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 2879 declarations with no errors
