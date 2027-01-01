@@ -983,3 +983,7 @@ Reserving a place for every missing number
 **243 · RemainderLines**  
 余数折线到底有几段？  
 How many pieces does the remainder graph need?
+
+**244 · OptionalColumns**  
+三角表的左端为什么数上三角矩阵  
+Why a triangle counts triangular matrices
