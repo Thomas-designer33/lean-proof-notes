@@ -1,0 +1,40 @@
+Lean 4.37.1   |   RemainderLines.lean   |   2027-01-01 UTC
+Source SHA-256    120249409ad4add16a55cafca8d3b03406508d9bc00677c3f8f7dd82eb72c5b9
+Export SHA-256    49ecad209d1f21a32b1ed87793b996481f36f31bf9c5cf4dfd17a53ccdee6975
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +RemainderLines:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/RemainderLines.olean RemainderLines.lean
+lake env leanexport RemainderLines -- RemainderLines.fits RemainderLines.minimal RemainderLines.count RemainderLines.cancellation RemainderLines.early RemainderLines.loss RemainderLines.near RemainderLines.upper RemainderLines.asymptotic RemainderLines.A318126 > RemainderLines.export
+leanchecker --from-export RemainderLines.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'RemainderLines.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RemainderLines.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RemainderLines.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RemainderLines.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RemainderLines.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RemainderLines.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RemainderLines.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RemainderLines.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RemainderLines.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RemainderLines.A318126' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 13856 declarations with no errors

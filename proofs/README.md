@@ -979,3 +979,7 @@ A grid hidden in ternary digits
 **242 · ReservedSums**  
 给缺席的数字留一个位置  
 Reserving a place for every missing number
+
+**243 · RemainderLines**  
+余数折线到底有几段？  
+How many pieces does the remainder graph need?
