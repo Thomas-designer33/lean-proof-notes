@@ -851,3 +851,7 @@ The leading constant in repeated addition
 **210 · BalaPeriod**  
 周期从哪一项开始？  
 Where does periodicity begin?
+
+**211 · BalaOnset**  
+周期对了，起点差一位  
+The right period, one index too early

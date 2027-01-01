@@ -1,0 +1,43 @@
+Lean 4.37.1   |   BalaOnset.lean   |   2027-01-01 UTC
+Source SHA-256    321985db70b936978c730b9e27fc7ba46914550ec1f97250d56e955a815b67e5
+Export SHA-256    3f43a81beb04f456dacce516c961623a37221b15f6d7fc0d529fb9c022c3fb97
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +BalaOnset:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/BalaOnset.olean BalaOnset.lean
+lake env leanexport BalaOnset -- BalaOnset.a362292 BalaOnset.abel BalaOnset.recurrence BalaOnset.identify BalaOnset.formal_description BalaOnset.tail_zero BalaOnset.last_exception BalaOnset.period_mixed BalaOnset.first_index BalaOnset.general BalaOnset.two_positions BalaOnset.exact_periods BalaOnset.corrected_start > BalaOnset.export
+leanchecker --from-export BalaOnset.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'BalaOnset.a362292' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaOnset.abel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaOnset.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaOnset.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaOnset.formal_description' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaOnset.tail_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaOnset.last_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaOnset.period_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaOnset.first_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaOnset.general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaOnset.two_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaOnset.exact_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaOnset.corrected_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 18928 declarations with no errors
