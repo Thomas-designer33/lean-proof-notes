@@ -839,3 +839,7 @@ Why are all the jumps Jacobsthal numbers?
 **207 · MayBlocks**  
 把最后一项移到最前面  
 Move the last entry to the front
+
+**208 · MartinsGrowth**  
+重复加法里的黄金比  
+The golden ratio in repeated addition

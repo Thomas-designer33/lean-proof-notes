@@ -1,0 +1,39 @@
+Lean 4.37.1   |   MartinsGrowth.lean   |   2027-01-01 UTC
+Source SHA-256    7ddd03d0a0a4c67ad8133321177427d5edbd8650a394c27388f08278baafd3b9
+Export SHA-256    9294445368528343df807bf321506e6d135d0c0569ad1ffbbd176930a5f6bec9
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +MartinsGrowth:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/MartinsGrowth.olean MartinsGrowth.lean
+lake env leanexport MartinsGrowth -- MartinsGrowth.cursor_spec MartinsGrowth.lower_moment MartinsGrowth.half_mass MartinsGrowth.square_le MartinsGrowth.upper_moment MartinsGrowth.log_lower MartinsGrowth.log_upper MartinsGrowth.power_bounds MartinsGrowth.martins > MartinsGrowth.export
+leanchecker --from-export MartinsGrowth.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'MartinsGrowth.cursor_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MartinsGrowth.lower_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MartinsGrowth.half_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MartinsGrowth.square_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MartinsGrowth.upper_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MartinsGrowth.log_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MartinsGrowth.log_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MartinsGrowth.power_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MartinsGrowth.martins' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 18028 declarations with no errors
