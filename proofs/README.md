@@ -791,3 +791,7 @@ The first missing triangle count
 **195 · KrewerasDiagonal**  
 只差最后一个字母的两条对角线  
 Two diagonals separated by a single letter
+
+**196 · OrbitGap**  
+合流之前，轨道能多久不跌破下界？  
+How long can an orbit avoid a dip before merging?
