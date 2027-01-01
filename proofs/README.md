@@ -971,3 +971,7 @@ Which triangle in a row has the largest area?
 **240 · DivisorDelay**  
 看似指数增长，实际指数率为零  
 An apparent exponential with growth rate zero
+
+**241 · PascalGrid**  
+三进制里的方格图案  
+A grid hidden in ternary digits

@@ -1,0 +1,45 @@
+Lean 4.37.1   |   PascalGrid.lean   |   2027-01-01 UTC
+Source SHA-256    bd8167a5dfb0dca980bcb78a42ad8cd5ce29aa6b852ec78c3864b266c9be30d2
+Export SHA-256    35f8e072d059e67995627d5d2b843a928ff42d7d2e5ea1d3724cc097028457b4
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +PascalGrid:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/PascalGrid.olean PascalGrid.lean
+lake env leanexport PascalGrid -- PascalGrid.seed PascalGrid.outside PascalGrid.rule PascalGrid.total_scale PascalGrid.single_seed PascalGrid.support_formula PascalGrid.A320030 PascalGrid.A096053 PascalGrid.pattern_base PascalGrid.pattern_rule PascalGrid.four_copies PascalGrid.pair_formula PascalGrid.overlap PascalGrid.pair_as_pattern PascalGrid.pair_outside > PascalGrid.export
+leanchecker --from-export PascalGrid.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'PascalGrid.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalGrid.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalGrid.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalGrid.total_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalGrid.single_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalGrid.support_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalGrid.A320030' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalGrid.A096053' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalGrid.pattern_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalGrid.pattern_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalGrid.four_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalGrid.pair_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalGrid.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalGrid.pair_as_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalGrid.pair_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 10192 declarations with no errors
