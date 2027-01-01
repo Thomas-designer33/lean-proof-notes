@@ -955,3 +955,7 @@ Why seven consecutive selections are impossible
 **236 · TriangleReturns**  
 三角数旁的二幂间隔  
 Power-of-two returns beside triangular numbers
+
+**237 · RarestPairs**  
+两个栏目，同一个首次出现的顺序  
+Two columns, one order of first appearances

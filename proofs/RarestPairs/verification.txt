@@ -1,0 +1,38 @@
+Lean 4.37.1   |   RarestPairs.lean   |   2027-01-01 UTC
+Source SHA-256    0f59acdc2644e6bd30df668b663e6d635bf0f1c427daaf98f4621ff976918d8c
+Export SHA-256    21a3f8fa2a3c8cdd95705fcac43a5f911d9c6c60a29672f984ebd9a1f38d87e3
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +RarestPairs:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/RarestPairs.olean RarestPairs.lean
+lake env leanexport RarestPairs -- RarestPairs.counts RarestPairs.value_pos RarestPairs.cycle RarestPairs.base_formula RarestPairs.first_pairs RarestPairs.A080782 RarestPairs.A324080 RarestPairs.A324081 > RarestPairs.export
+leanchecker --from-export RarestPairs.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'RarestPairs.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RarestPairs.value_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RarestPairs.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RarestPairs.base_formula' depends on axioms: [propext]
+'RarestPairs.first_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RarestPairs.A080782' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RarestPairs.A324080' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RarestPairs.A324081' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 4758 declarations with no errors
