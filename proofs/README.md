@@ -855,3 +855,7 @@ Where does periodicity begin?
 **211 · BalaOnset**  
 周期对了，起点差一位  
 The right period, one index too early
+
+**212 · RectangleRanks**  
+分块求和后，谁排在前面？  
+Which rectangle comes first?

@@ -1,0 +1,39 @@
+Lean 4.37.1   |   RectangleRanks.lean   |   2027-01-01 UTC
+Source SHA-256    1de6cc1fcb3da401f7c06e1fdd2e904df5151b3cffd4788c7c844b8bb9a28d46
+Export SHA-256    be95f74a17f9185a4db6281046b2b3c2c0d3274c9129e48ddb54c56ab1c554ce
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +RectangleRanks:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/RectangleRanks.olean RectangleRanks.lean
+lake env leanexport RectangleRanks -- RectangleRanks.rigidity RectangleRanks.rectangle RectangleRanks.corner RectangleRanks.scaled RectangleRanks.square RectangleRanks.table_formula RectangleRanks.interspersion RectangleRanks.kimberling RectangleRanks.IsOrder.complete > RectangleRanks.export
+leanchecker --from-export RectangleRanks.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'RectangleRanks.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleRanks.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleRanks.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleRanks.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleRanks.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleRanks.table_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleRanks.interspersion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleRanks.kimberling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleRanks.IsOrder.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 6266 declarations with no errors
