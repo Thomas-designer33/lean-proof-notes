@@ -919,3 +919,7 @@ Why the growth ratio of three-dimensional paths is near 30
 **227 · LadderPaths**  
 两行格子上，路径在哪一步走不动  
 When a path gets stuck on a two-row grid
+
+**228 · LadderEndpoints**  
+两行路径的起点公式差在哪里  
+An indexing correction for paths on a two-row grid
