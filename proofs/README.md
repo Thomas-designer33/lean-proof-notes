@@ -967,3 +967,7 @@ A reflection that forces an odd quotient
 **239 · TriangleRays**  
 勾股树上，哪一个三角形面积最大？  
 Which triangle in a row has the largest area?
+
+**240 · DivisorDelay**  
+看似指数增长，实际指数率为零  
+An apparent exponential with growth rate zero

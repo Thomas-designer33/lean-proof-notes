@@ -1,0 +1,38 @@
+Lean 4.37.1   |   DivisorDelay.lean   |   2027-01-01 UTC
+Source SHA-256    fca45f2cea10360df3bc4b3112d40dbc8eec0d49b3aaa6f034d3974c33c7266d
+Export SHA-256    ea3a00c9fd5212ad8cc43db452926ea6031b1358a3fa0d46edd3442199369789
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +DivisorDelay:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/DivisorDelay.olean DivisorDelay.lean
+lake env leanexport DivisorDelay -- DivisorDelay.log_rate DivisorDelay.not_fit DivisorDelay.no_ratio_limit DivisorDelay.variance DivisorDelay.small_delays DivisorDelay.majorant DivisorDelay.subexponential DivisorDelay.A320357 > DivisorDelay.export
+leanchecker --from-export DivisorDelay.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'DivisorDelay.log_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorDelay.not_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorDelay.no_ratio_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorDelay.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorDelay.small_delays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorDelay.majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorDelay.subexponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorDelay.A320357' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 19675 declarations with no errors
