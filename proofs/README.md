@@ -819,3 +819,7 @@ Why does the sequence stop at 342?
 **202 · OneStepCompositions**  
 少算的第一步  
 The missing first step
+
+**203 · PentagonalRows**  
+整行相加，中间的乘积全消了  
+A row of telescoping products

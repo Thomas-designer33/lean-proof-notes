@@ -1,0 +1,38 @@
+Lean 4.37.1   |   PentagonalRows.lean   |   2027-01-01 UTC
+Source SHA-256    409b4d54e3de99d93bf917d7d5a15241c9fb93de1895c2f40aa61d6ed06fc968
+Export SHA-256    b2db5ad48d4cebf98cb22ca313eaab00263f4b60970a1ea74af810274a46309f
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +PentagonalRows:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/PentagonalRows.olean PentagonalRows.lean
+lake env leanexport PentagonalRows -- PentagonalRows.unique PentagonalRows.satisfies PentagonalRows.granvik_entry PentagonalRows.partial_row PentagonalRows.granvik_row PentagonalRows.signed PentagonalRows.square_test PentagonalRows.calculator > PentagonalRows.export
+leanchecker --from-export PentagonalRows.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'PentagonalRows.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentagonalRows.satisfies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentagonalRows.granvik_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentagonalRows.partial_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentagonalRows.granvik_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentagonalRows.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentagonalRows.square_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentagonalRows.calculator' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 13432 declarations with no errors
