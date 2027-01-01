@@ -1,0 +1,43 @@
+Lean 4.37.1   |   OneStepCompositions.lean   |   2027-01-01 UTC
+Source SHA-256    d93ff4ee4cb03f25c7a08c686ce6eb7c2967120c669bc291396157dcd35a15bd
+Export SHA-256    fd126603c5238f65c9b7bd9928a52d1902918335097947c29eef8be3464b465b
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +OneStepCompositions:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/OneStepCompositions.olean OneStepCompositions.lean
+lake env leanexport OneStepCompositions -- OneStepCompositions.column_sum OneStepCompositions.recover_signs OneStepCompositions.signs_injective OneStepCompositions.corrected OneStepCompositions.splitFirst OneStepCompositions.column_card OneStepCompositions.twice OneStepCompositions.rascoe OneStepCompositions.lower_peak OneStepCompositions.fixed_support OneStepCompositions.roof_formula OneStepCompositions.floor_formula OneStepCompositions.entry_pos > OneStepCompositions.export
+leanchecker --from-export OneStepCompositions.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'OneStepCompositions.column_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneStepCompositions.recover_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneStepCompositions.signs_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneStepCompositions.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneStepCompositions.splitFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneStepCompositions.column_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneStepCompositions.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneStepCompositions.rascoe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneStepCompositions.lower_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneStepCompositions.fixed_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneStepCompositions.roof_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneStepCompositions.floor_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneStepCompositions.entry_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 8340 declarations with no errors
