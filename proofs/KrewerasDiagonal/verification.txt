@@ -1,0 +1,36 @@
+Lean 4.37.1   |   KrewerasDiagonal.lean   |   2027-01-01 UTC
+Source SHA-256    52fcff8f553ba5f7194deed70792278f52318315e965d2d1d224fff5f7baa4bc
+Export SHA-256    b95e89cc63c6ac3c98c0a3689783c04667f320f747d0399b22fa7442c98da0ee
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +KrewerasDiagonal:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/KrewerasDiagonal.olean KrewerasDiagonal.lean
+lake env leanexport KrewerasDiagonal -- KrewerasDiagonal.split_count KrewerasDiagonal.one_left KrewerasDiagonal.balanced KrewerasDiagonal.diagonal_coeff KrewerasDiagonal.A398472 KrewerasDiagonal.exact_order > KrewerasDiagonal.export
+leanchecker --from-export KrewerasDiagonal.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'KrewerasDiagonal.split_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KrewerasDiagonal.one_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KrewerasDiagonal.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KrewerasDiagonal.diagonal_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KrewerasDiagonal.A398472' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KrewerasDiagonal.exact_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 11003 declarations with no errors

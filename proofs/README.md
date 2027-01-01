@@ -787,3 +787,7 @@ Which triangle counts are possible on n vertices?
 **194 · FirstMissing**  
 从零数起，第一个缺失的三角形数  
 The first missing triangle count
+
+**195 · KrewerasDiagonal**  
+只差最后一个字母的两条对角线  
+Two diagonals separated by a single letter
