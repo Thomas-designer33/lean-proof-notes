@@ -1,0 +1,41 @@
+Lean 4.37.1   |   ThreeRowPaths.lean   |   2027-01-01 UTC
+Source SHA-256    e0413e28288c24416b3929dfe8ebfe269dc47a7bdfc479c979918c063ae201ad
+Export SHA-256    6b321a4291490e658dbee8acc517081ceddddcee9a55a54f6d2e069738fac677
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +ThreeRowPaths:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/ThreeRowPaths.olean ThreeRowPaths.lean
+lake env leanexport ThreeRowPaths -- ThreeRowPaths.plays_iff ThreeRowPaths.step ThreeRowPaths.port_shift ThreeRowPaths.port_turn ThreeRowPaths.exits ThreeRowPaths.start_port ThreeRowPaths.total ThreeRowPaths.contribution_succ ThreeRowPaths.telescope ThreeRowPaths.A213106_three ThreeRowPaths.sharp > ThreeRowPaths.export
+leanchecker --from-export ThreeRowPaths.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'ThreeRowPaths.plays_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeRowPaths.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeRowPaths.port_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeRowPaths.port_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeRowPaths.exits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeRowPaths.start_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeRowPaths.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeRowPaths.contribution_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeRowPaths.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeRowPaths.A213106_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeRowPaths.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 8747 declarations with no errors

@@ -923,3 +923,7 @@ When a path gets stuck on a two-row grid
 **228 · LadderEndpoints**  
 两行路径的起点公式差在哪里  
 An indexing correction for paths on a two-row grid
+
+**229 · ThreeRowPaths**  
+三行格子上的折返路径  
+When a path turns back on a three-row grid
