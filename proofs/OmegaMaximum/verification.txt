@@ -1,0 +1,34 @@
+Lean 4.37.1   |   OmegaMaximum.lean   |   2027-01-01 UTC
+Source SHA-256    99611c18cb413102af14e5df16fd812951acea02a384ddd838eb725be4500cda
+Export SHA-256    df5acf900b4643306e136834829aa3d4e2c2f081f574992114a79c976f6e924e
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +OmegaMaximum:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/OmegaMaximum.olean OmegaMaximum.lean
+lake env leanexport OmegaMaximum -- OmegaMaximum.maximum OmegaMaximum.exact_score OmegaMaximum.A325413 OmegaMaximum.optimal_lengths > OmegaMaximum.export
+leanchecker --from-export OmegaMaximum.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'OmegaMaximum.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmegaMaximum.exact_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmegaMaximum.A325413' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmegaMaximum.optimal_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 6644 declarations with no errors

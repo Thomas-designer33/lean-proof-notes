@@ -939,3 +939,7 @@ Why the rotation recurrence misses by four
 **232 · LadderShapes**  
 只有三点拐角会合并  
 Only the three-vertex corners merge
+
+**233 · OmegaMaximum**  
+重数链总分的五个空位  
+Five gaps in the maximum multiplicity score
