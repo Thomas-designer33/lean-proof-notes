@@ -799,3 +799,7 @@ How long can an orbit avoid a dip before merging?
 **197 · FibonacciOffsets**  
 斐波那契词的最后一个新片段  
 The last new factor of the Fibonacci word
+
+**198 · GoldenPredecessor**  
+删去末项，找到上一个更小值  
+Delete the last summand to find the previous smaller value

@@ -1,0 +1,41 @@
+Lean 4.37.1   |   GoldenPredecessor.lean   |   2027-01-01 UTC
+Source SHA-256    1cdb8f0fa1744c91df17b48b01ada24db0e0f00a2de6b96a7bc9264fb241fd96
+Export SHA-256    1c6d19d5a630c2ab10bd7ff8dfd8029c10c30588e5f9b270b602d697b403522b
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +GoldenPredecessor:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/GoldenPredecessor.olean GoldenPredecessor.lean
+lake env leanexport GoldenPredecessor -- GoldenPredecessor.golden_rule GoldenPredecessor.Bracket.record GoldenPredecessor.Bracket.nowrap GoldenPredecessor.Bracket.copy GoldenPredecessor.block GoldenPredecessor.sigrist GoldenPredecessor.full_cover GoldenPredecessor.greedy_exists GoldenPredecessor.erase_formula GoldenPredecessor.steps GoldenPredecessor.odd_records > GoldenPredecessor.export
+leanchecker --from-export GoldenPredecessor.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'GoldenPredecessor.golden_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldenPredecessor.Bracket.record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldenPredecessor.Bracket.nowrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldenPredecessor.Bracket.copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldenPredecessor.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldenPredecessor.sigrist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldenPredecessor.full_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldenPredecessor.greedy_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldenPredecessor.erase_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldenPredecessor.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldenPredecessor.odd_records' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 15438 declarations with no errors
