@@ -875,3 +875,7 @@ How many states are exactly n steps from landing?
 **216 · SafeLanding**  
 最短路线会穿过地面吗？  
 Can a shortest route go underground?
+
+**217 · CardCycles**  
+删掉一种颜色，周期恰好减半  
+Erase one color and halve the period
