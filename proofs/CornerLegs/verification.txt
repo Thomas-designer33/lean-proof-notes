@@ -1,0 +1,37 @@
+Lean 4.37.1   |   CornerLegs.lean   |   2027-01-01 UTC
+Source SHA-256    1580af3702774e94c6fca91318f76b4bc0c83e478da580621c38d91e0062375f
+Export SHA-256    8cce550bc406bdcafe4e4f9c82fbe8c907569981089e9b925a13a0c8bbd75fae
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +CornerLegs:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/CornerLegs.olean CornerLegs.lean
+lake env leanexport CornerLegs -- CornerLegs.twice CornerLegs.short_iff CornerLegs.muirhead CornerLegs.long_family CornerLegs.forced_gcd CornerLegs.prime_first CornerLegs.exact_test > CornerLegs.export
+leanchecker --from-export CornerLegs.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'CornerLegs.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerLegs.short_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerLegs.muirhead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerLegs.long_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerLegs.forced_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerLegs.prime_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerLegs.exact_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 4107 declarations with no errors

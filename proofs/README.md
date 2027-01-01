@@ -803,3 +803,7 @@ The last new factor of the Fibonacci word
 **198 · GoldenPredecessor**  
 删去末项，找到上一个更小值  
 Delete the last summand to find the previous smaller value
+
+**199 · CornerLegs**  
+两条短边解释模六现象  
+Two short legs explain a residue modulo six
