@@ -987,3 +987,7 @@ How many pieces does the remainder graph need?
 **244 · OptionalColumns**  
 三角表的左端为什么数上三角矩阵  
 Why a triangle counts triangular matrices
+
+**245 · AndFixed**  
+二进制贪心排列的不动点  
+Fixed points of a greedy binary permutation

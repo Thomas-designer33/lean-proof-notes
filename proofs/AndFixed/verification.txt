@@ -1,0 +1,39 @@
+Lean 4.37.1   |   AndFixed.lean   |   2027-01-01 UTC
+Source SHA-256    0e1e57166c6309ba905b671a575a12906733e7ec737077e861614169948a655a
+Export SHA-256    4bc707687a09c2404fd16690b86d327ee2e2bb0e952bc5d0e0d1bdd2ba84d112
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +AndFixed:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/AndFixed.olean AndFixed.lean
+lake env leanexport AndFixed -- AndFixed.cover AndFixed.least_a AndFixed.agrees AndFixed.gap AndFixed.exponent AndFixed.obstruction AndFixed.classified AndFixed.point_fixed AndFixed.A316385 > AndFixed.export
+leanchecker --from-export AndFixed.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'AndFixed.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AndFixed.least_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AndFixed.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AndFixed.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AndFixed.exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AndFixed.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AndFixed.classified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AndFixed.point_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AndFixed.A316385' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 6822 declarations with no errors
