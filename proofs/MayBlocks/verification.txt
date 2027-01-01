@@ -1,0 +1,37 @@
+Lean 4.37.1   |   MayBlocks.lean   |   2027-01-01 UTC
+Source SHA-256    73c482ac0bfc044cef655cf932fab2e4934a54103d6722b989e536f92124569d
+Export SHA-256    ece5e89c5fa57348000b3f5a019b05b943ceb83239b0fda192e694072fdbd4fe
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +MayBlocks:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/MayBlocks.olean MayBlocks.lean
+lake env leanexport MayBlocks -- MayBlocks.may_tour MayBlocks.seq_perm MayBlocks.earliest MayBlocks.characterized MayBlocks.code_recursion MayBlocks.may_formula MayBlocks.sigrist > MayBlocks.export
+leanchecker --from-export MayBlocks.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'MayBlocks.may_tour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MayBlocks.seq_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MayBlocks.earliest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MayBlocks.characterized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MayBlocks.code_recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MayBlocks.may_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MayBlocks.sigrist' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 4182 declarations with no errors

@@ -835,3 +835,7 @@ A factor of two in polygon dissection numbers
 **206 · JacobsthalSwaps**  
 为什么这个排列只跳雅各布斯塔尔数？  
 Why are all the jumps Jacobsthal numbers?
+
+**207 · MayBlocks**  
+把最后一项移到最前面  
+Move the last entry to the front
