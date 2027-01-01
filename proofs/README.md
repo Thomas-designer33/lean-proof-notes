@@ -1007,3 +1007,7 @@ Three digit counts reduce to a swap
 **249 · SevenMirrors**  
 两位数码决定一个七位回文  
 Two digits determine a seven-digit palindrome
+
+**250 · FourMaximum**  
+四个平方，底数之和能有多大  
+The largest sum of four roots

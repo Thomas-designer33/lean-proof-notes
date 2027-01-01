@@ -1,0 +1,45 @@
+Lean 4.37.1   |   FourMaximum.lean   |   2027-01-01 UTC
+Source SHA-256    b18f8a2e4d08d45393156a590a12bd7521e1ef4910231f37b3456e0e0cf81043
+Export SHA-256    18ef06e23b465342e4f9fbfbcf9eadf122a0e432070595e7426866041fe6e040
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +FourMaximum:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/FourMaximum.olean FourMaximum.lean
+lake env leanexport FourMaximum -- FourMaximum.reorder FourMaximum.positive_score FourMaximum.limits FourMaximum.necessary FourMaximum.sufficient FourMaximum.hadamard FourMaximum.odd_signed FourMaximum.even_signed FourMaximum.A307531 FourMaximum.odd_formula FourMaximum.even_drop FourMaximum.scale_max FourMaximum.strip_test FourMaximum.all_inputs FourMaximum.square_formula > FourMaximum.export
+leanchecker --from-export FourMaximum.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'FourMaximum.reorder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMaximum.positive_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMaximum.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMaximum.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMaximum.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMaximum.hadamard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMaximum.odd_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMaximum.even_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMaximum.A307531' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMaximum.odd_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMaximum.even_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMaximum.scale_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMaximum.strip_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMaximum.all_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMaximum.square_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 74920 declarations with no errors
