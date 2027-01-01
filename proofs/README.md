@@ -1003,3 +1003,7 @@ Which entries survive reversal?
 **248 · DigitSwap**  
 把三个计数拼起来，最后只剩一次交换  
 Three digit counts reduce to a swap
+
+**249 · SevenMirrors**  
+两位数码决定一个七位回文  
+Two digits determine a seven-digit palindrome

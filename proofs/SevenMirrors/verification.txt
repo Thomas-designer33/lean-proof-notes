@@ -1,0 +1,47 @@
+Lean 4.37.1   |   SevenMirrors.lean   |   2027-01-01 UTC
+Source SHA-256    048a31816d55757e98f908ece6e1694e03e6ea1f855390ab20e18346f869d7a5
+Export SHA-256    3bedc2f09be73c601de38e1a9ca012e199532ad611e6ae55a6bc137e6256fc1d
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +SevenMirrors:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/SevenMirrors.olean SevenMirrors.lean
+lake env leanexport SevenMirrors -- SevenMirrors.polynomial SevenMirrors.complete SevenMirrors.low SevenMirrors.near SevenMirrors.tag_eq SevenMirrors.rigidity SevenMirrors.strip_size SevenMirrors.bad_count SevenMirrors.count_sols SevenMirrors.exclude_six SevenMirrors.length_seven SevenMirrors.actual SevenMirrors.encode_inj SevenMirrors.bounds SevenMirrors.error_linear SevenMirrors.A308918 SevenMirrors.logarithmic_upper > SevenMirrors.export
+leanchecker --from-export SevenMirrors.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'SevenMirrors.polynomial' depends on axioms: [propext, Quot.sound]
+'SevenMirrors.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenMirrors.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenMirrors.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenMirrors.tag_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenMirrors.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenMirrors.strip_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenMirrors.bad_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenMirrors.count_sols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenMirrors.exclude_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenMirrors.length_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenMirrors.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenMirrors.encode_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenMirrors.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenMirrors.error_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenMirrors.A308918' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenMirrors.logarithmic_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 18697 declarations with no errors
