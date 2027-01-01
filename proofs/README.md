@@ -795,3 +795,7 @@ Two diagonals separated by a single letter
 **196 · OrbitGap**  
 合流之前，轨道能多久不跌破下界？  
 How long can an orbit avoid a dip before merging?
+
+**197 · FibonacciOffsets**  
+斐波那契词的最后一个新片段  
+The last new factor of the Fibonacci word
