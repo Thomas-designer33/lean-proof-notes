@@ -895,3 +895,7 @@ A fixed point adds a staircase row
 **221 · HarmonicRuns**  
 为什么分母只跳 26 或 28  
 Why the denominators jump by 26 or 28
+
+**222 · TernarySigns**  
+两个逆编号的差，只需翻转符号  
+A difference of inverse indices flips signs

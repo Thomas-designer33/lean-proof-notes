@@ -1,0 +1,40 @@
+Lean 4.37.1   |   TernarySigns.lean   |   2027-01-01 UTC
+Source SHA-256    46df3bf5905a9241d90f00372bfbb1ba3c87767e16dd7734e8b045d4a1cf3a8b
+Export SHA-256    f9b8fd27856bfa13e4e6bcac01d6162d093ba7ac19082a1fbab36dcfb5800730
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +TernarySigns:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/TernarySigns.olean TernarySigns.lean
+lake env leanexport TernarySigns -- TernarySigns.write_read TernarySigns.read_write TernarySigns.append_digit TernarySigns.inverse TernarySigns.inverse_difference TernarySigns.twice TernarySigns.digit_action TernarySigns.A333780 TernarySigns.fixed TernarySigns.blocks > TernarySigns.export
+leanchecker --from-export TernarySigns.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'TernarySigns.write_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySigns.read_write' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySigns.append_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySigns.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySigns.inverse_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySigns.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySigns.digit_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySigns.A333780' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySigns.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySigns.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 2531 declarations with no errors
