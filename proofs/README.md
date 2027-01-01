@@ -887,3 +887,7 @@ Blocks of four in two square-power series
 **219 · GreedyRays**  
 贪心排列为何分成两条直线  
 Why a greedy permutation follows two rays
+
+**220 · StaircaseBalance**  
+一个不动点换来一行阶梯  
+A fixed point adds a staircase row

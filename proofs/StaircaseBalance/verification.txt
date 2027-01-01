@@ -1,0 +1,43 @@
+Lean 4.37.1   |   StaircaseBalance.lean   |   2027-01-01 UTC
+Source SHA-256    c220ba0b174da4c8595ad46f86191c60d39d723ea081822c8452b5fc7d8a76db
+Export SHA-256    919932d8c0f2ac9525075cab41446af55913b6d1b73d916f27c3e15cad45bcc4
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +StaircaseBalance:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/StaircaseBalance.olean StaircaseBalance.lean
+lake env leanexport StaircaseBalance -- StaircaseBalance.cols_onto StaircaseBalance.cut_unique StaircaseBalance.ordinary_inj StaircaseBalance.ordinary_onto StaircaseBalance.balance_iff StaircaseBalance.strict_onto StaircaseBalance.equiv StaircaseBalance.without_fixed StaircaseBalance.with_fixed StaircaseBalance.extra_zero StaircaseBalance.boxed StaircaseBalance.fixed_unique StaircaseBalance.A352833 > StaircaseBalance.export
+leanchecker --from-export StaircaseBalance.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'StaircaseBalance.cols_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaircaseBalance.cut_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaircaseBalance.ordinary_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaircaseBalance.ordinary_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaircaseBalance.balance_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaircaseBalance.strict_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaircaseBalance.equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaircaseBalance.without_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaircaseBalance.with_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaircaseBalance.extra_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaircaseBalance.boxed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaircaseBalance.fixed_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaircaseBalance.A352833' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 6933 declarations with no errors
