@@ -1,0 +1,43 @@
+Lean 4.37.1   |   LadderShapes.lean   |   2027-01-01 UTC
+Source SHA-256    7265a433c68f3379035313b0511f495a558e8993429244b7d37182f690eeebbe
+Export SHA-256    3254289ddc91c1bc2738bba8ed541a90a3742adac73ac8c9bd4d306766611597
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +LadderShapes:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/LadderShapes.olean LadderShapes.lean
+lake env leanexport LadderShapes -- LadderShapes.frame_unit LadderShapes.frame_inverse LadderShapes.view_turn LadderShapes.different LadderShapes.short_turn LadderShapes.unique LadderShapes.gallery_eq LadderShapes.length_three LadderShapes.longer LadderShapes.greatest LadderShapes.A213431 LadderShapes.gallery_size LadderShapes.A213249_two > LadderShapes.export
+leanchecker --from-export LadderShapes.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'LadderShapes.frame_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LadderShapes.frame_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LadderShapes.view_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LadderShapes.different' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LadderShapes.short_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LadderShapes.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LadderShapes.gallery_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LadderShapes.length_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LadderShapes.longer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LadderShapes.greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LadderShapes.A213431' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LadderShapes.gallery_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LadderShapes.A213249_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 9782 declarations with no errors

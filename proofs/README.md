@@ -935,3 +935,7 @@ Which starting vertex belongs in the recurrence
 **231 · StripShapes**  
 旋转去重后，递推为何总差四  
 Why the rotation recurrence misses by four
+
+**232 · LadderShapes**  
+只有三点拐角会合并  
+Only the three-vertex corners merge
