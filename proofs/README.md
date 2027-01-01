@@ -883,3 +883,7 @@ Erase one color and halve the period
 **218 · ThetaBlocks**  
 平方幂级数中的四项一组  
 Blocks of four in two square-power series
+
+**219 · GreedyRays**  
+贪心排列为何分成两条直线  
+Why a greedy permutation follows two rays
