@@ -1,0 +1,36 @@
+Lean 4.37.1   |   MartinsAsymptotic.lean   |   2027-01-01 UTC
+Source SHA-256    a4e85f147f062f9a16851cb96521ebba29edf4088ae729f61515523cea78cb0b
+Export SHA-256    9963f299f7e5a23306c4bf736f805cba20feb7212fb465438e3a82358bfc1df9
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +MartinsAsymptotic:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/MartinsAsymptotic.olean MartinsAsymptotic.lean
+lake env leanexport MartinsAsymptotic -- MartinsAsymptotic.relative_increments MartinsAsymptotic.relative_mass MartinsAsymptotic.position_limit MartinsAsymptotic.phase MartinsAsymptotic.centered_limit MartinsAsymptotic.martins_asymptotic > MartinsAsymptotic.export
+leanchecker --from-export MartinsAsymptotic.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'MartinsAsymptotic.relative_increments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MartinsAsymptotic.relative_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MartinsAsymptotic.position_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MartinsAsymptotic.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MartinsAsymptotic.centered_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MartinsAsymptotic.martins_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 18395 declarations with no errors

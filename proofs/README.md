@@ -843,3 +843,7 @@ Move the last entry to the front
 **208 · MartinsGrowth**  
 重复加法里的黄金比  
 The golden ratio in repeated addition
+
+**209 · MartinsAsymptotic**  
+重复加法的首项常数  
+The leading constant in repeated addition
