@@ -1,0 +1,40 @@
+Lean 4.37.1   |   EvenDistricts.lean   |   2027-01-01 UTC
+Source SHA-256    014720168cdb19e66fa08e9a8bdc2601fed282caa9bfeef326509b052d82bf8d
+Export SHA-256    e23884ba6194d3a177c421256b814dd6b71e94c21dc9cdb0017fa661737f04f8
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +EvenDistricts:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/EvenDistricts.olean EvenDistricts.lean
+lake env leanexport EvenDistricts -- EvenDistricts.monotone_pos EvenDistricts.capacity EvenDistricts.extra_bound EvenDistricts.budget EvenDistricts.penalty_cost EvenDistricts.sharp_shape EvenDistricts.upper_endpoint EvenDistricts.lower_342 EvenDistricts.witness_342 EvenDistricts.last_even > EvenDistricts.export
+leanchecker --from-export EvenDistricts.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'EvenDistricts.monotone_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenDistricts.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenDistricts.extra_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenDistricts.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenDistricts.penalty_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenDistricts.sharp_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenDistricts.upper_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenDistricts.lower_342' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenDistricts.witness_342' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenDistricts.last_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 5368 declarations with no errors
