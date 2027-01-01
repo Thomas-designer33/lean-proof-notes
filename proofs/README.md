@@ -827,3 +827,7 @@ A row of telescoping products
 **204 · DistinctArcs**  
 为什么不交叉划分有两个短周期？  
 Why do noncrossing partitions have two short periods?
+
+**205 · ChapotonBinomials**  
+多边形剖分数里的一个因子 2  
+A factor of two in polygon dissection numbers
