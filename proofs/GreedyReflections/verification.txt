@@ -1,0 +1,47 @@
+Lean 4.37.1   |   GreedyReflections.lean   |   2027-01-01 UTC
+Source SHA-256    948219c148d9ac7d57a588a24f3f3137828c03096a1ccbf765e7e8e6a5725563
+Export SHA-256    792b39185698cd2926e1846d91b0e30eafbcae2dffdb1f81ba66f51803c86a51
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +GreedyReflections:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/GreedyReflections.olean GreedyReflections.lean
+lake env leanexport GreedyReflections -- GreedyReflections.Row.next_order GreedyReflections.Row.step GreedyReflections.Row.refine_iff GreedyReflections.Row.bracket GreedyReflections.Row.safe GreedyReflections.Row.blocked GreedyReflections.A306696 GreedyReflections.unique GreedyReflections.odd_classes GreedyReflections.zeros GreedyReflections.ones_entry GreedyReflections.double GreedyReflections.start_formula GreedyReflections.first_occurrence GreedyReflections.unshifted_false GreedyReflections.odd_bijection GreedyReflections.last_odd > GreedyReflections.export
+leanchecker --from-export GreedyReflections.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'GreedyReflections.Row.next_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreedyReflections.Row.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreedyReflections.Row.refine_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreedyReflections.Row.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreedyReflections.Row.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreedyReflections.Row.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreedyReflections.A306696' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreedyReflections.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreedyReflections.odd_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreedyReflections.zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreedyReflections.ones_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreedyReflections.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreedyReflections.start_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreedyReflections.first_occurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreedyReflections.unshifted_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreedyReflections.odd_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreedyReflections.last_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 5835 declarations with no errors

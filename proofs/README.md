@@ -1011,3 +1011,7 @@ Two digits determine a seven-digit palindrome
 **250 · FourMaximum**  
 四个平方，底数之和能有多大  
 The largest sum of four roots
+
+**251 · GreedyReflections**  
+沿等差数列反射，找出每个值的全部位置  
+Reflecting along progressions locates every occurrence
