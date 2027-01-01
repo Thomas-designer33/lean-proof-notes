@@ -975,3 +975,7 @@ An apparent exponential with growth rate zero
 **241 · PascalGrid**  
 三进制里的方格图案  
 A grid hidden in ternary digits
+
+**242 · ReservedSums**  
+给缺席的数字留一个位置  
+Reserving a place for every missing number

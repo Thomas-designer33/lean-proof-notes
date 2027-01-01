@@ -1,0 +1,39 @@
+Lean 4.37.1   |   ReservedSums.lean   |   2027-01-01 UTC
+Source SHA-256    99a6484d6d69c7135f7be871e2fe91f83f8364c844426da9e14c1e4eff89904e
+Export SHA-256    959e536c75e177ca26aa01d553de2a60d2d52318edfb1d946a2cfc86698bd0ac
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +ReservedSums:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/ReservedSums.olean ReservedSums.lean
+lake env leanexport ReservedSums -- ReservedSums.closed ReservedSums.least_of_exists ReservedSums.construction ReservedSums.Built.inj ReservedSums.Built.onto ReservedSums.Built.divides ReservedSums.all_shifts ReservedSums.A319736 ReservedSums.A319737 > ReservedSums.export
+leanchecker --from-export ReservedSums.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'ReservedSums.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReservedSums.least_of_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReservedSums.construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReservedSums.Built.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReservedSums.Built.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReservedSums.Built.divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReservedSums.all_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReservedSums.A319736' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReservedSums.A319737' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 4328 declarations with no errors
