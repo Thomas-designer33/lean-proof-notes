@@ -995,3 +995,7 @@ Fixed points of a greedy binary permutation
 **246 · ShortRuns**  
 每段删掉一项，增长常数会变吗  
 Does trimming every run change the growth constant?
+
+**247 · PartitionStays**  
+反转分拆后，哪些位置还相同  
+Which entries survive reversal?
