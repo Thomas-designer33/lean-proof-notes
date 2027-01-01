@@ -879,3 +879,7 @@ Can a shortest route go underground?
 **217 · CardCycles**  
 删掉一种颜色，周期恰好减半  
 Erase one color and halve the period
+
+**218 · ThetaBlocks**  
+平方幂级数中的四项一组  
+Blocks of four in two square-power series

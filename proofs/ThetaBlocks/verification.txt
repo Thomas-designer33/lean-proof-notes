@@ -1,0 +1,39 @@
+Lean 4.37.1   |   ThetaBlocks.lean   |   2027-01-01 UTC
+Source SHA-256    5084860d41607424f07b48246bb20fa993f14ccdb3d8055db6cab79fa5dae6d5
+Export SHA-256    f747ce3925076050837dfa842d1ccee8d553a5b44d76b08a3201bb925fafb621
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +ThetaBlocks:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/ThetaBlocks.olean ThetaBlocks.lean
+lake env leanexport ThetaBlocks -- ThetaBlocks.constant_zero ThetaBlocks.geometric ThetaBlocks.bilateral ThetaBlocks.blocks ThetaBlocks.solution ThetaBlocks.unique ThetaBlocks.thetaBlocks ThetaBlocks.A354651 ThetaBlocks.A355151 > ThetaBlocks.export
+leanchecker --from-export ThetaBlocks.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'ThetaBlocks.constant_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaBlocks.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaBlocks.bilateral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaBlocks.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaBlocks.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaBlocks.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaBlocks.thetaBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaBlocks.A354651' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaBlocks.A355151' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 18190 declarations with no errors
