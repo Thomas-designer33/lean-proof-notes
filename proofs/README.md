@@ -943,3 +943,7 @@ Only the three-vertex corners merge
 **233 · OmegaMaximum**  
 重数链总分的五个空位  
 Five gaps in the maximum multiplicity score
+
+**234 · SignedGaps**  
+能跳六步，为什么偏偏不能跳五步？  
+Why a complement can jump six but never five

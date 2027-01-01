@@ -1,0 +1,38 @@
+Lean 4.37.1   |   SignedGaps.lean   |   2027-01-01 UTC
+Source SHA-256    6d8f3d007c457540a16863e2c09be92d52839df432bd97e081680e6cad76194c
+Export SHA-256    67574ecb2eadb004fd0fc54615a6cdf202ebef3db3c0eb54d9fd92d7400960ff
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +SignedGaps:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/SignedGaps.olean SignedGaps.lean
+lake env leanexport SignedGaps -- SignedGaps.least_rule SignedGaps.base_plus SignedGaps.base_minus SignedGaps.base_shift SignedGaps.A325444_A325445 SignedGaps.A325526_A325527 SignedGaps.A325530_A325531 SignedGaps.mirror > SignedGaps.export
+leanchecker --from-export SignedGaps.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'SignedGaps.least_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedGaps.base_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedGaps.base_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedGaps.base_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedGaps.A325444_A325445' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedGaps.A325526_A325527' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedGaps.A325530_A325531' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedGaps.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 3445 declarations with no errors
