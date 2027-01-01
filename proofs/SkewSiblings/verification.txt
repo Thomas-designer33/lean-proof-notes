@@ -1,0 +1,39 @@
+Lean 4.37.1   |   SkewSiblings.lean   |   2027-01-01 UTC
+Source SHA-256    a24aadb45070bf9c0b600e268027285d33e88ef991c01575983245b552ec9912
+Export SHA-256    a5698b8dfd1b157b601bcd9f73502f15658a930aadc83359cdc3eeb2c0be6d5d
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +SkewSiblings:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/SkewSiblings.olean SkewSiblings.lean
+lake env leanexport SkewSiblings -- SkewSiblings.realization SkewSiblings.family SkewSiblings.canonical SkewSiblings.binary_size SkewSiblings.sigrist SkewSiblings.total SkewSiblings.gap SkewSiblings.fixed SkewSiblings.direction > SkewSiblings.export
+leanchecker --from-export SkewSiblings.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'SkewSiblings.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SkewSiblings.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SkewSiblings.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SkewSiblings.binary_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SkewSiblings.sigrist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SkewSiblings.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SkewSiblings.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SkewSiblings.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SkewSiblings.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 3792 declarations with no errors
