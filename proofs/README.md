@@ -991,3 +991,7 @@ Why a triangle counts triangular matrices
 **245 · AndFixed**  
 二进制贪心排列的不动点  
 Fixed points of a greedy binary permutation
+
+**246 · ShortRuns**  
+每段删掉一项，增长常数会变吗  
+Does trimming every run change the growth constant?

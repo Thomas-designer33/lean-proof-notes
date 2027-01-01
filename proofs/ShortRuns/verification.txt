@@ -1,0 +1,44 @@
+Lean 4.37.1   |   ShortRuns.lean   |   2027-01-01 UTC
+Source SHA-256    f79b8c9a3fbeaeb82aa5d2a28b86dba7db246b6923aea38554cc35cc4848faf3
+Export SHA-256    7cd87ae85e2ce7ad072d54c1cf02d66e75b8cfa9c628c8cd347384d5bf08e0ff
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +ShortRuns:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/ShortRuns.olean ShortRuns.lean
+lake env leanexport ShortRuns -- ShortRuns.golomb ShortRuns.short_block ShortRuns.shortened ShortRuns.width ShortRuns.restore ShortRuns.inverse ShortRuns.delta ShortRuns.coarse ShortRuns.improve ShortRuns.best ShortRuns.fine ShortRuns.remaining ShortRuns.A319434 ShortRuns.estimate_0640 > ShortRuns.export
+leanchecker --from-export ShortRuns.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'ShortRuns.golomb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortRuns.short_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortRuns.shortened' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortRuns.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortRuns.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortRuns.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortRuns.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortRuns.coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortRuns.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortRuns.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortRuns.fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortRuns.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortRuns.A319434' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortRuns.estimate_0640' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 29360 declarations with no errors
