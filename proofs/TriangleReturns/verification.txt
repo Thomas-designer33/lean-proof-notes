@@ -1,0 +1,37 @@
+Lean 4.37.1   |   TriangleReturns.lean   |   2027-01-01 UTC
+Source SHA-256    b29f7fccfb6d1a447c9e1fb36875dfc9c25c199d898b64c20ef17851cf94d17a
+Export SHA-256    9c001d1c318a761b994a62e7d2162c242f7c566eff7128c100bc2a94e44bdb90
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +TriangleReturns:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/TriangleReturns.olean TriangleReturns.lean
+lake env leanexport TriangleReturns -- TriangleReturns.exact_positions TriangleReturns.earliest TriangleReturns.diagonal TriangleReturns.A323420 TriangleReturns.enumeration TriangleReturns.A055010 TriangleReturns.every_gap > TriangleReturns.export
+leanchecker --from-export TriangleReturns.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'TriangleReturns.exact_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturns.earliest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturns.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturns.A323420' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturns.enumeration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturns.A055010' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturns.every_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 5274 declarations with no errors

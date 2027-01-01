@@ -951,3 +951,7 @@ Why a complement can jump six but never five
 **235 · FloorDescent**  
 为什么七个数不能连续选中  
 Why seven consecutive selections are impossible
+
+**236 · TriangleReturns**  
+三角数旁的二幂间隔  
+Power-of-two returns beside triangular numbers
