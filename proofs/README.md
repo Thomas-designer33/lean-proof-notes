@@ -931,3 +931,7 @@ When a path turns back on a three-row grid
 **230 · ThreeRowStarts**  
 三行棋盘的递推该回看哪个起点  
 Which starting vertex belongs in the recurrence
+
+**231 · StripShapes**  
+旋转去重后，递推为何总差四  
+Why the rotation recurrence misses by four

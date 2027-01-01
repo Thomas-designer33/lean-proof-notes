@@ -1,0 +1,46 @@
+Lean 4.37.1   |   StripShapes.lean   |   2027-01-01 UTC
+Source SHA-256    894bb7788a0d391f7f943c3b14c015ef68d0993debbaee513a42ebb7207555ff
+Export SHA-256    c05fb417f335736449e9047f79c246d08f60813c5c00f6c9f8382529a7a47ae4
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +StripShapes:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/StripShapes.olean StripShapes.lean
+lake env leanexport StripShapes -- StripShapes.split_hits StripShapes.marked_edges StripShapes.mark_sum StripShapes.edge_form StripShapes.predict_law StripShapes.board_count StripShapes.inside_count StripShapes.translation_count StripShapes.overlap StripShapes.four_headings StripShapes.rotation_count StripShapes.exact_law StripShapes.shape_formula StripShapes.A213249_three StripShapes.A213249_refuted StripShapes.shape_values > StripShapes.export
+leanchecker --from-export StripShapes.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'StripShapes.split_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StripShapes.marked_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StripShapes.mark_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StripShapes.edge_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StripShapes.predict_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StripShapes.board_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StripShapes.inside_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StripShapes.translation_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StripShapes.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StripShapes.four_headings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StripShapes.rotation_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StripShapes.exact_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StripShapes.shape_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StripShapes.A213249_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StripShapes.A213249_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StripShapes.shape_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 9466 declarations with no errors
