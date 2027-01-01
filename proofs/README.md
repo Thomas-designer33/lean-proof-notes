@@ -891,3 +891,7 @@ Why a greedy permutation follows two rays
 **220 · StaircaseBalance**  
 一个不动点换来一行阶梯  
 A fixed point adds a staircase row
+
+**221 · HarmonicRuns**  
+为什么分母只跳 26 或 28  
+Why the denominators jump by 26 or 28

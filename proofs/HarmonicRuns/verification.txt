@@ -1,0 +1,42 @@
+Lean 4.37.1   |   HarmonicRuns.lean   |   2027-01-01 UTC
+Source SHA-256    c9294db8080713eeee70728dc4cc1dcadd37a62d3f8f38ae96810199b3487cac
+Export SHA-256    a3a024aabacc2a5fedec0d7ea6582bcbc53787592534ffad30efef6690444c0c
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +HarmonicRuns:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/HarmonicRuns.olean HarmonicRuns.lean
+lake env leanexport HarmonicRuns -- HarmonicRuns.paired HarmonicRuns.no_tie HarmonicRuns.advance HarmonicRuns.crossing HarmonicRuns.one_negative HarmonicRuns.window HarmonicRuns.A350133 HarmonicRuns.growth HarmonicRuns.long_frequency HarmonicRuns.short_frequency HarmonicRuns.convergence HarmonicRuns.first > HarmonicRuns.export
+leanchecker --from-export HarmonicRuns.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'HarmonicRuns.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicRuns.no_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicRuns.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicRuns.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicRuns.one_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicRuns.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicRuns.A350133' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicRuns.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicRuns.long_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicRuns.short_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicRuns.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicRuns.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 17865 declarations with no errors
