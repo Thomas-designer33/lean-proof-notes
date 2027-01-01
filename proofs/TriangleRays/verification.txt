@@ -1,0 +1,46 @@
+Lean 4.37.1   |   TriangleRays.lean   |   2027-01-01 UTC
+Source SHA-256    23e12a98f62b254dd1c74d66c45a1078a0fe876b355afd8031ba7145c87b020d
+Export SHA-256    7612263f598c55c6e9511d21f73d318c217d0ee23e26df9dfd23b8928affc55e
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +TriangleRays:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/TriangleRays.olean TriangleRays.lean
+lake env leanexport TriangleRays -- TriangleRays.decode_col TriangleRays.base TriangleRays.branchL TriangleRays.branchM TriangleRays.branchR TriangleRays.indices TriangleRays.covers TriangleRays.min_area TriangleRays.max_area TriangleRays.pell TriangleRays.mid_values TriangleRays.leg_recurrences TriangleRays.size_recurrences TriangleRays.side_values TriangleRays.parameters TriangleRays.title_counterexample > TriangleRays.export
+leanchecker --from-export TriangleRays.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'TriangleRays.decode_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleRays.base' depends on axioms: [propext]
+'TriangleRays.branchL' depends on axioms: [propext]
+'TriangleRays.branchM' depends on axioms: [propext]
+'TriangleRays.branchR' depends on axioms: [propext, Quot.sound]
+'TriangleRays.indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleRays.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleRays.min_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleRays.max_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleRays.pell' depends on axioms: [propext]
+'TriangleRays.mid_values' depends on axioms: [propext]
+'TriangleRays.leg_recurrences' depends on axioms: [propext]
+'TriangleRays.size_recurrences' depends on axioms: [propext]
+'TriangleRays.side_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleRays.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleRays.title_counterexample' depends on axioms: [propext]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 2981 declarations with no errors

@@ -963,3 +963,7 @@ Two columns, one order of first appearances
 **238 · ReflectedCoefficients**  
 把权重倒过来，商就是奇数  
 A reflection that forces an odd quotient
+
+**239 · TriangleRays**  
+勾股树上，哪一个三角形面积最大？  
+Which triangle in a row has the largest area?
