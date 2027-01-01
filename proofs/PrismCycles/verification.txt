@@ -1,0 +1,37 @@
+Lean 4.37.1   |   PrismCycles.lean   |   2027-01-01 UTC
+Source SHA-256    3a6c499a2a0db33efd90d67e53610da99e7e9243d1cc9f1b265a0dd41aea40a7
+Export SHA-256    728bee03d2e8b51ecfbc97b513e3110ed894ee41369ac9eb05093e1e2789bbaf
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +PrismCycles:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/PrismCycles.olean PrismCycles.lean
+lake env leanexport PrismCycles -- PrismCycles.handshake PrismCycles.cycle_cons PrismCycles.path_cons PrismCycles.nextPath_bij PrismCycles.nextCycle_bij PrismCycles.closed_form PrismCycles.A339136 > PrismCycles.export
+leanchecker --from-export PrismCycles.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'PrismCycles.handshake' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrismCycles.cycle_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrismCycles.path_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrismCycles.nextPath_bij' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrismCycles.nextCycle_bij' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrismCycles.closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrismCycles.A339136' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 11288 declarations with no errors

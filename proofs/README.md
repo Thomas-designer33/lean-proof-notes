@@ -907,3 +907,7 @@ When consecutive sums cover every integer
 **224 · CondensationLimit**  
 分拆合并表的极限行  
 The limiting row of the partition condensation table
+
+**225 · PrismCycles**  
+一串三角形里有多少条环  
+Counting cycles in a chain of triangles
