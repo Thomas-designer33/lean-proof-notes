@@ -1,0 +1,39 @@
+Lean 4.37.1   |   LandingShells.lean   |   2027-01-01 UTC
+Source SHA-256    a4d89bd99918b7d2d6f59523486a7ceca5573cf95559859e971be2b40ffc1b30
+Export SHA-256    6a0ed742fd3b55b91654b8845a19ce00dd6b655d34eca6f67b6f93a7ff9a6ed2
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +LandingShells:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/LandingShells.olean LandingShells.lean
+lake env leanexport LandingShells -- LandingShells.translate LandingShells.strips LandingShells.mem_shell LandingShells.growth LandingShells.shell_card LandingShells.sigrist LandingShells.quadrant LandingShells.largest LandingShells.ball_size > LandingShells.export
+leanchecker --from-export LandingShells.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'LandingShells.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LandingShells.strips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LandingShells.mem_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LandingShells.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LandingShells.shell_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LandingShells.sigrist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LandingShells.quadrant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LandingShells.largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LandingShells.ball_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 6267 declarations with no errors
