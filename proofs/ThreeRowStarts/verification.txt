@@ -1,0 +1,41 @@
+Lean 4.37.1   |   ThreeRowStarts.lean   |   2027-01-01 UTC
+Source SHA-256    d4afea71f66434c1d0d4ac053045fd6bfbd61012dd0fcc8117afa4ffb4e645c7
+Export SHA-256    86a891a58427010aabc65d2ed0c3481d2e82f90f253eeb2edc9e96f22f0a3cc8
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +ThreeRowStarts:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/ThreeRowStarts.olean ThreeRowStarts.lean
+lake env leanexport ThreeRowStarts -- ThreeRowStarts.rim_formula ThreeRowStarts.Y_formula ThreeRowStarts.rim_law ThreeRowStarts.mid_law ThreeRowStarts.sharp_rim ThreeRowStarts.sharp_mid ThreeRowStarts.third_sharp ThreeRowStarts.second_printed ThreeRowStarts.third_printed ThreeRowStarts.fourth_printed ThreeRowStarts.A213954 > ThreeRowStarts.export
+leanchecker --from-export ThreeRowStarts.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'ThreeRowStarts.rim_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeRowStarts.Y_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeRowStarts.rim_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeRowStarts.mid_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeRowStarts.sharp_rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeRowStarts.sharp_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeRowStarts.third_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeRowStarts.second_printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeRowStarts.third_printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeRowStarts.fourth_printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeRowStarts.A213954' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 8822 declarations with no errors

@@ -927,3 +927,7 @@ An indexing correction for paths on a two-row grid
 **229 · ThreeRowPaths**  
 三行格子上的折返路径  
 When a path turns back on a three-row grid
+
+**230 · ThreeRowStarts**  
+三行棋盘的递推该回看哪个起点  
+Which starting vertex belongs in the recurrence
