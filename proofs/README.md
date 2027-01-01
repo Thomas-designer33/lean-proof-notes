@@ -807,3 +807,7 @@ Delete the last summand to find the previous smaller value
 **199 · CornerLegs**  
 两条短边解释模六现象  
 Two short legs explain a residue modulo six
+
+**200 · BalancedDistricts**  
+均衡分区中，四分之一之外还要多少票？  
+How many votes above a quarter suffice in balanced districts?

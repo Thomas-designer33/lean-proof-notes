@@ -1,0 +1,44 @@
+Lean 4.37.1   |   BalancedDistricts.lean   |   2027-01-01 UTC
+Source SHA-256    4466fd64ac2f29685e1208374221eca5afe055fd7009d052acaf63e1309e8e22
+Export SHA-256    9f41f7a27382cb1c71644a3e61e6ecb02610e2785e2a49091361af29fa224723
+
+The digests refer to this local check. Different line endings or an exporter
+with a different declaration order may give different hashes.
+
+This project pins mathlib v4.37.1. On first use run lake update and then
+lake build +BalancedDistricts:olean in the extracted directory. Local checks used
+LEAN_PATH with the same pinned dependency checkouts. For redirection
+use a POSIX shell or PowerShell 7.4 or later.
+
+lake env lean -j14 -DwarningAsError=true -o .lake/build/lib/lean/BalancedDistricts.olean BalancedDistricts.lean
+lake env leanexport BalancedDistricts -- BalancedDistricts.lower_a BalancedDistricts.rectangle BalancedDistricts.upper_a BalancedDistricts.exact_family BalancedDistricts.sharp_iff BalancedDistricts.lower_real BalancedDistricts.upper_real BalancedDistricts.squeeze BalancedDistricts.von_bromssen BalancedDistricts.penalty BalancedDistricts.optimal_shape BalancedDistricts.district_band BalancedDistricts.district_limit BalancedDistricts.calculator > BalancedDistricts.export
+leanchecker --from-export BalancedDistricts.export
+nanoda_bin nanoda.json
+
+All four verification stages returned exit code 0. The record is local,
+not a signature or an external review of the mathematical statement.
+
+'BalancedDistricts.lower_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedDistricts.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedDistricts.upper_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedDistricts.exact_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedDistricts.sharp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedDistricts.lower_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedDistricts.upper_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedDistricts.squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedDistricts.von_bromssen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedDistricts.penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedDistricts.optimal_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedDistricts.district_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedDistricts.district_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedDistricts.calculator' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean default kernel accepts the solution
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 13311 declarations with no errors
